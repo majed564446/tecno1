@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Master Card | لوحة التحكم</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<style>
+.logo {
+    height: 170px;   /* ارتفاع مناسب */
+    object-fit: contain;
+    margin-right: 20px;
+    margin-top: -50px;
+}
+.logo1 {
+    height: 170px;   /* ارتفاع مناسب */
+    object-fit: contain;
+    margin-right: 20px;
+    margin-top: 13px;
+}
+
+
+
+
+.logo-labels {
+  display: flex;
+  flex-direction: row;  /* جنب بعض */
+  gap: 6px;             /* مسافة صغيرة بين الكلمتين */
+  margin-top: -25px;      /* تحت اللوغو */
+  margin-right: 20px;   /* محاذاة مع اللوغو */
+}
+
+.logo-labels .label-code {
+  color: #ffffff;        /* أبيض */
+  font-weight: 700;
+  font-size: 18px;
+  font-family: 'Tajawal', sans-serif;
+}
+
+.logo-labels .label-design {
+  color: #7fc4ff;        /* أزرق فاتح */
+  font-weight: 700;
+  font-size: 18px;
+  font-family: 'Tajawal', sans-serif;
+}
+
+/* استجابة للشاشات الصغيرة */
+@media (max-width: 480px) {
+  .logo-labels .label-code { font-size: 16px; }
+  .logo-labels .label-design { font-size: 14px; }
+}
+
+</style>
+<body>
+
+<!-- الهيدر -->
+<header class="topbar">
+    <div class="company-logo">
+        <img src="{{ url_for('static', filename='png/logo1.png') }}" alt="شعار" class="logo1">
+    </div>
+
+    
+
+    <div class="left-section">
+        <button id="menu-toggle" class="icon-btn">☰</button>
+    </div>
+</header>
+
+<!-- الشريط الجانبي -->
+<aside class="sidebar">
+    <div class="user-info">
+        <img src="{{ url_for('static', filename='png/avatar.png') }}" alt="صورة المستخدم" />
+
+        <h3 class="username">{{ username }}</h3>
+        <span class="user-id">#{{ user_id }}</span>
+        <p class="balance">{{ "%.2f"|format(balance) }} $</p>
+    </div>
+
+
+    <div class="divider"></div>
+
+    <div class="user-buttons">
+        <button onclick="support_telegram()"><img src="{{ url_for('static', filename='png/telegram_sopport.png') }}" alt="صورة المستخدم" /></button>
+        <button onclick="support_whatsapp()"><img src="{{ url_for('static', filename='png/whatsapp_sopport.png') }}" alt="صورة المستخدم" /></button>
+    </div>
+
+    <div class="divider"></div>
+    <nav class="menu">
+        <button onclick="window.location.href = '/dashboard';">🏠 الرئيسية</button>
+        <button onclick="window.location.href = '/add'">➕ إضافة رصيد</button>
+        <button onclick="window.location.href = '/payments'">📜 دفعاتي</button>
+        <button onclick="window.location.href = '/cart'">🛒 طلباتي</button>
+        <button onclick="window.location.href = '/settings'">⚙️ الإعدادات</button>
+        <button onclick="window.location.href = '/about'">ℹ️ من نحن</button>
+    </nav>
+    
+
+    
+    <div class="divider"></div>
+
+    <div class="right-section">
+        <img src="{{ url_for('static', filename='png/logo.png') }}" alt="شعار" class="logo">
+        <div class="logo-labels">
+            <div class="logo-labels">
+            <span class="label-code">برمجة</span>
+            <span class="label-design">و تصميم</span>
+            </div>
+      
+            </div>
+
+    </div>
+</aside>
+
+<div class="color-bar"></div>
+
+<!-- المحتوى الرئيسي -->
+<main>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const track = document.querySelector(".carousel-track");
+  const items = document.querySelectorAll(".carousel-item");
+  let index = 0;
+
+  setInterval(() => {
+    index = (index + 1) % items.length;
+    track.style.transform = `translateX(${index * 100}%)`; // +100% لكل صورة
+  }, 4000);
+});
+
+
+</script>
+
+<div class="image-carousel">
+  <div class="carousel-track">
+    <div class="carousel-item">
+      <img src="{{ url_for('static', filename='png/page1.png') }}" alt="صورة 1">
+    </div>
+    <div class="carousel-item">
+      <img src="{{ url_for('static', filename='png/page2.png') }}" alt="صورة 2">
+    </div>
+
+  </div>
+</div>
+    <div class="carousel-dots">
+  <span class="dot active"></span>
+  <span class="dot"></span>
+  <span class="dot"></span>
+</div>
+
+
+    <div class="marquee-container">
+        <p class="marquee-text">(اسم متجرك) وجهتك المفضلة لشحن الألعاب والبطاقات الرقمية </p>
+    </div>
+    
+    <section class="button-grid">
+        <a href="{{ url_for('game1') }}">
+            <div class="grid-button">
+                <img src="{{ url_for('static', filename='png/game1.png') }}" alt="قسم الألعاب" />
+                <p>قسم الألعاب</p>
+            </div>
+        </a>
+
+        <a href="{{ url_for('socal') }}">
+            <div class="grid-button">
+                <img src="{{ url_for('static', filename='png/socal.png') }}" alt="تطبيقات التواصل" />
+                <p>تطبيقات التواصل</p>
+            </div>
+        </a>
+
+        <a href="{{ url_for('balance') }}">
+            <div class="grid-button">
+                <img src="{{ url_for('static', filename='png/balance.png') }}" alt="قسم الرصيد" />
+                <p>قسم الرصيد</p>
+            </div>
+        </a>
+
+    </section>
+</main>
+
+<!-- سكريبتات -->
+<script>
+    
+    function support_telegram() {
+    window.open("https://t.me/majedsitaji", "_blank");
+}
+
+function support_whatsapp() {
+    window.open("https://wa.me/0959301774", "_blank");
+}
+
+
+    function mycoin() {
+        alert("هذه وظيفة My Coin - أضف الوظيفة هنا.");
+    }
+
+    // Toggle Sidebar
+    const menuToggle = document.getElementById("menu-toggle");
+    menuToggle.addEventListener("click", () => {
+        document.body.classList.toggle("sidebar-hidden");
+    });
+</script>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

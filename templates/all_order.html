@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>لوحة الإدارة | جميع الطلبات</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg: #1a202c;
+  --card: #2d3748;
+  --text: #e2e8f0;
+  --primary: #4299e1;
+  --primary-dark: #3182ce;
+  --shadow: rgba(0, 0, 0, 0.6);
+  --success: #48bb78;
+  --error: #f56565;
+  --warning: #f6ad55;
+}
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+.topbar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 1000;
+  background-color: var(--card);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 25px;
+  border-bottom: 1px solid #4a5568;
+  box-shadow: 0 4px 8px var(--shadow);
+  flex-wrap: wrap;
+}
+.admin-name { font-weight: bold; color: var(--success); }
+
+.content-wrapper { padding: 90px 20px 20px 20px; max-width: 1200px; margin: auto; }
+
+h1 { margin-bottom: 20px; font-size: 28px; color: var(--primary); }
+
+.date-filter {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+.date-filter input[type="date"] {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: none;
+}
+.date-filter button {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--primary);
+  color: var(--text);
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.date-filter button:hover { background-color: var(--primary-dark); transform: translateY(-2px); }
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px var(--shadow);
+  background: var(--card);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 900px;
+}
+thead { background: #1f1f2e; font-weight: bold; }
+th, td { padding: 12px; text-align: center; border-top: 1px solid #444; }
+
+.copy-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #3a3a56;
+  color: var(--text);
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+.copy-box:hover { background: var(--primary); transform: scale(1.03); }
+.copy-tooltip {
+  position: absolute;
+  top: -28px;
+  right: 50%;
+  transform: translateX(50%);
+  background: var(--primary-dark);
+  color: var(--text);
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-size: 11px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s;
+}
+.copy-box:hover .copy-tooltip { opacity: 1; visibility: visible; }
+
+.pagination {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.pagination button {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: none;
+  background-color: var(--primary);
+  color: var(--text);
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.pagination button:disabled { background-color: #555; cursor: not-allowed; }
+.pagination button:hover:not(:disabled) { background-color: var(--primary-dark); transform: translateY(-1px); }
+
+tr:hover { background-color: #3a3a56; transition: 0.2s; }
+
+@media (max-width: 768px) {
+  .topbar {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+  h1 { font-size: 26px; }
+  .filter-buttons button {
+    min-width: 120px;
+    padding: 10px 15px;
+    font-size: 14px;
+  }
+}
+
+.nav-links {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 700;
+  border-bottom: 2px solid transparent;
+  transition: all 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--primary);
+  border-bottom: 2px solid var(--primary);
+}
+
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="admin-name">قسم الإدارة</div>
+    <div class="nav-links">
+      <a href="#" onclick="window.location.href='/admin'">الطلبات</a>
+      <a href="#" onclick="window.location.href='/users'">المستخدمين</a>
+      <a href="#" onclick="window.location.href='/topups'">شحن الرصيد</a>
+      <a href="#" onclick="window.location.href='/categories'">الأقسام</a>
+      <a href="#" onclick="window.location.href='/admin1'">الرئيسية</a>
+    </div>
+  </div>
+
+<div class="content-wrapper">
+  <h1>جميع الطلبات</h1>
+
+  <div class="date-filter">
+    <label>من: <input type="date" id="fromDate"></label>
+    <label>إلى: <input type="date" id="toDate"></label>
+    <button onclick="applyFilter()">تصفية</button>
+  </div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>👤 المستخدم</th>
+          <th>🎮 اللعبة</th>
+          <th>💵 السعر</th>
+          <th>🔢 الكمية</th>
+          <th>🆔 المعرف المُدخل</th>
+          <th>📌 الحالة</th>
+          <th>📅 التاريخ</th>
+        </tr>
+      </thead>
+      <tbody id="ordersTableBody">
+        <tr><td colspan="7">جارٍ التحميل...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pagination" id="pagination"></div>
+</div>
+
+<script>
+let orders = [], currentPage = 1, itemsPerPage = 10;
+
+function copyText(text, el){
+  navigator.clipboard.writeText(text).then(()=>{
+    const old = el.innerHTML;
+    el.innerHTML = "✅ تم النسخ";
+    setTimeout(()=> el.innerHTML = old,1000);
+  });
+}
+
+async function fetchOrders(from,to){
+  try{
+    const params = new URLSearchParams();
+    if(from) params.append("from",from);
+    if(to) params.append("to",to);
+    const res = await fetch("/api/all_orders?"+params.toString());
+    const data = await res.json();
+    if(!data.success) throw new Error(data.error);
+    return data.orders;
+  } catch(e){ alert("🚫 خطأ عند جلب الطلبات: "+e.message); return []; }
+}
+
+function renderPage(page){
+  const tbody = document.getElementById("ordersTableBody");
+  tbody.innerHTML = "";
+  const start = (page-1)*itemsPerPage;
+  const pageOrders = orders.slice(start,start+itemsPerPage);
+  if(!pageOrders.length){
+    tbody.innerHTML = "<tr><td colspan='7'>لا توجد طلبات</td></tr>";
+    return;
+  }
+  pageOrders.forEach(o=>{
+    const color = o.status==="مقبول"? "var(--success)" :
+                  o.status==="مرفوض"? "var(--error)" : "var(--warning)";
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${o.username}</td>
+      <td>${o.game}</td>
+      <td>${o.price} $</td>
+      <td>${o.quantity}</td>
+      <td>
+        <div class="copy-box" onclick="copyText('${o.user_input_Id}',this)">
+          ${o.user_input_Id}
+          <span class="copy-tooltip">نسخ</span>
+        </div>
+      </td>
+      <td style="color:${color}; font-weight:bold">${o.status}</td>
+      <td>${new Date(o.date).toLocaleString()}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+  renderPagination();
+}
+
+function renderPagination(){
+  const pagDiv = document.getElementById("pagination");
+  pagDiv.innerHTML = "";
+  const totalPages = Math.ceil(orders.length/itemsPerPage);
+  if(totalPages<=1) return;
+  const prev = document.createElement("button");
+  prev.innerText = "السابق"; prev.disabled = currentPage===1;
+  prev.onclick = ()=>{currentPage--; renderPage(currentPage);}
+  pagDiv.appendChild(prev);
+  const next = document.createElement("button");
+  next.innerText = "التالي"; next.disabled = currentPage===totalPages;
+  next.onclick = ()=>{currentPage++; renderPage(currentPage);}
+  pagDiv.appendChild(next);
+}
+
+async function renderAllOrders(){
+  const today = new Date().toISOString().split("T")[0];
+  document.getElementById("fromDate").value = today;
+  document.getElementById("toDate").value = today;
+  orders = await fetchOrders(today,today);
+  currentPage = 1;
+  renderPage(currentPage);
+}
+
+async function applyFilter(){
+  const from = document.getElementById("fromDate").value;
+  const to = document.getElementById("toDate").value;
+  orders = await fetchOrders(from,to);
+  currentPage = 1;
+  renderPage(currentPage);
+}
+
+window.onload = renderAllOrders;
+</script>
+
+</body>
+</html>

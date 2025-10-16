@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة الإدارة - المستخدمين</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #1a202c;
+  --card: #2d3748;
+  --text: #e2e8f0;
+  --primary: #4299e1;
+  --primary-dark: #3182ce;
+  --shadow: rgba(0, 0, 0, 0.6);
+  --success: #48bb78;
+  --error: #f56565;
+  --warning: #f6ad55;
+}
+
+/* ------------------------------------- */
+/* 1. Base Styles & Typography (RTL) */
+/* ------------------------------------- */
+body {
+    font-family: 'Tajawal', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg);
+    color: var(--text);
+}
+
+.nav-links {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 700;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary);
+}
+
+.topbar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 1000;
+    background-color: var(--card);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 25px;
+    border-bottom: 1px solid #4a5568;
+    box-shadow: 0 4px 8px var(--shadow);
+    flex-wrap: wrap;
+}
+
+.users-section {
+    padding: 30px 20px;
+}
+
+.users-section h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 30px;
+    color: var(--primary);
+}
+
+/* ------------------------------------- */
+/* 2. Search & Table Layout */
+/* ------------------------------------- */
+.search-box {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.search-box input {
+    padding: 12px 18px;
+    border-radius: 8px;
+    border: 2px solid #3b3b5c;
+    width: 90%;
+    max-width: 500px;
+    font-size: 16px;
+    outline: none;
+    background-color: var(--card);
+    color: var(--text);
+    transition: border-color 0.3s;
+}
+
+.search-box input:focus {
+    border-color: var(--primary);
+}
+
+table {
+    width: 95%;
+    margin: 0 auto;
+    border-collapse: collapse;
+    background: var(--card);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 15px var(--shadow);
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #444;
+}
+
+thead {
+    background: #26263c;
+    color: var(--primary);
+    font-size: 15px;
+}
+
+tr:hover {
+    background-color: #34344d;
+    transition: 0.2s;
+}
+
+/* ------------------------------------- */
+/* 3. Action Buttons */
+/* ------------------------------------- */
+.users-table button {
+    border: none;
+    color: var(--text);
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    font-family: 'Tajawal', sans-serif;
+    margin: 2px 0;
+}
+
+.users-table .add-balance {
+    background-color: var(--success);
+}
+
+.users-table .withdraw {
+    background-color: var(--error);
+}
+
+.users-table .block-btn {
+    background-color: #607d8b;
+}
+
+.users-table button:hover {
+    opacity: 0.8;
+    transform: scale(1.02);
+}
+
+/* 🔹 Pagination */
+.pagination {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.pagination button {
+    background: var(--card);
+    color: var(--text);
+    border: none;
+    margin: 3px;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.pagination button.active {
+    background: var(--primary);
+    color: #000;
+}
+
+.pagination button:hover {
+    opacity: 0.8;
+}
+
+/* 🔹 Notification */
+#notification {
+    position: fixed;
+    top: -80px;
+    right: 20px;
+    background: var(--success);
+    color: var(--text);
+    padding: 12px 20px;
+    border-radius: 8px;
+    transition: top 0.5s ease;
+    z-index: 9999;
+    box-shadow: 0 4px 10px var(--shadow);
+    font-weight: bold;
+}
+
+/* 🔹 Modal (Centralized Pop-up) */
+.modal {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0,0,0,0.7);
+    z-index: 99999;
+}
+
+.modal-content {
+    background: #26263c;
+    padding: 25px 30px;
+    border-radius: 12px;
+    text-align: right;
+    width: 90%;
+    max-width: 450px;
+    box-shadow: 0 10px 25px var(--shadow);
+    color: var(--text);
+}
+
+.modal-content h3 {
+    margin-bottom: 20px;
+    font-size: 20px;
+    color: var(--primary);
+    text-align: center;
+}
+
+.modal-content input, .modal-content textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--primary);
+    margin-bottom: 20px;
+    font-size: 16px;
+    outline: none;
+    background-color: var(--bg);
+    color: var(--text);
+    box-sizing: border-box;
+    font-family: 'Tajawal', sans-serif;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-start;
+    gap: 10px;
+}
+
+.modal-actions button {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: 'Tajawal', sans-serif;
+    transition: 0.2s;
+}
+
+#modalConfirm {
+    background-color: var(--success);
+    color: var(--text);
+}
+
+#modalCancel {
+    background-color: var(--error);
+    color: var(--text);
+}
+
+#modalActionsContainer {
+    display: flex;
+    justify-content: space-between;
+}
+
+#modalMessage {
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* ------------------------------------- */
+/* 4. Mobile Responsiveness */
+/* ------------------------------------- */
+@media (max-width: 768px) {
+    .topbar {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+    }
+    h1 { font-size: 26px; }
+    .filter-buttons button {
+        min-width: 120px;
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+}
+@media (max-width: 768px) {
+    .users-table td button {
+        width: auto;   /* خلي الحجم تلقائي بدل 100% */
+        margin: 2px;   /* شوية مسافة بين الأزرار */
+    }
+}
+
+</style>
+</head>
+<body>
+
+<!-- 🔹 الشريط العلوي -->
+  <div class="topbar">
+    <div class="admin-name">قسم الإدارة</div>
+    <div class="nav-links">
+      <a href="#" onclick="window.location.href='/admin'">الطلبات</a>
+      <a href="#" onclick="window.location.href='/users'">المستخدمين</a>
+      <a href="#" onclick="window.location.href='/topups'">شحن الرصيد</a>
+      <a href="#" onclick="window.location.href='/categories'">الأقسام</a>
+      <a href="#" onclick="window.location.href='/admin1'">الرئيسية</a>
+    </div>
+  </div>
+
+<!-- 🔹 Modal for all interactions (Balance, Block/Unblock, Alert) -->
+<div id="customModal" class="modal">
+    <div class="modal-content">
+        <h3 id="modalTitle">تعديل الرصيد</h3>
+        <p id="modalMessage"></p>
+        <input type="number" id="modalInputAmount" placeholder="أدخل المبلغ (بالدولار $)" min="0" style="display: none;">
+        <div id="modalActionsContainer" class="modal-actions">
+            <button id="modalConfirm">تأكيد</button>
+            <button id="modalCancel">إلغاء</button>
+        </div>
+    </div>
+</div>
+
+<!-- 🔹 قسم المستخدمين -->
+<section class="users-section">
+    <h2>قائمة المستخدمين</h2>
+
+    <!-- 🔹 مربع البحث -->
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="🔍 ابحث باسم المستخدم أو البريد أو ID">
+    </div>
+
+    <div class="table-wrapper">
+        <div id="usersContainer">
+            <!-- Table will be injected here -->
+        </div>
+    </div>
+    
+    <div class="pagination" id="pagination"></div>
+</section>
+
+<script>
+let allUsers = [];
+let currentPage = 1;
+const usersPerPage = 10;
+let currentModalAction = {}; // { user: {}, type: "add"|"withdraw"|"block" }
+
+// --- Modal Elements ---
+const modal = document.getElementById("customModal");
+const modalTitle = document.getElementById("modalTitle");
+const modalMessage = document.getElementById("modalMessage");
+const modalInputAmount = document.getElementById("modalInputAmount");
+const modalConfirm = document.getElementById("modalConfirm");
+const modalCancel = document.getElementById("modalCancel");
+const modalActionsContainer = document.getElementById("modalActionsContainer");
+
+// ------------------- Custom Modal Functionality -------------------
+
+/** يظهر تنبيهاً مخصصاً (بديل لـ alert) */
+function showCustomAlert(message, type = 'info') {
+    modalTitle.textContent = "إشعار";
+    modalMessage.textContent = message;
+    modalInputAmount.style.display = 'none';
+    
+    // Hide Cancel button and make Confirm button act as Close
+    modalCancel.style.display = 'none';
+    modalConfirm.textContent = 'إغلاق';
+    modalConfirm.style.backgroundColor = type === 'error' ? '#f44336' : '#4caf50';
+    
+    modalConfirm.onclick = () => modal.style.display = "none";
+    modal.style.display = "flex";
+}
+
+/** يظهر نافذة التعديل (إضافة/سحب) */
+function openBalanceModal(user, type) {
+    currentModalAction = { user, type };
+    
+    modalTitle.textContent = type === "add" ? `إضافة رصيد للمستخدم ${user.name}` : `سحب رصيد من المستخدم ${user.name}`;
+    modalMessage.textContent = `الرصيد الحالي: ${user.balance || 0} $`;
+    modalInputAmount.value = "";
+    modalInputAmount.style.display = 'block';
+    modalInputAmount.placeholder = type === "add" ? "أدخل المبلغ المراد إضافته" : "أدخل المبلغ المراد سحبه";
+    
+    modalCancel.style.display = 'inline-block';
+    modalConfirm.textContent = 'تأكيد العملية';
+    modalConfirm.style.backgroundColor = type === "add" ? '#4caf50' : '#f44336';
+    
+    // Set Confirm listener temporarily for balance action
+    modalConfirm.onclick = handleBalanceConfirmation;
+    modalCancel.onclick = () => modal.style.display = "none";
+
+    modal.style.display = "flex";
+    modalInputAmount.focus();
+}
+
+/** يظهر نافذة تأكيد الحظر/فك الحظر */
+function openBlockModal(user) {
+    currentModalAction = { user, type: "block" };
+    const isBlocking = !user.is_blocked;
+    
+    modalTitle.textContent = isBlocking ? "تأكيد الحظر" : "تأكيد فك الحظر";
+    modalMessage.textContent = `هل أنت متأكد أنك تريد ${isBlocking ? "حظر" : "إلغاء الحظر عن"} المستخدم ${user.name} (ID: ${user.id})؟`;
+    modalInputAmount.style.display = 'none';
+    
+    modalCancel.style.display = 'inline-block';
+    modalConfirm.textContent = isBlocking ? 'نعم، قم بالحظر' : 'نعم، فك الحظر';
+    modalConfirm.style.backgroundColor = isBlocking ? '#f44336' : '#4caf50';
+    
+    // Set Confirm listener temporarily for block action
+    modalConfirm.onclick = handleBlockConfirmation;
+    modalCancel.onclick = () => modal.style.display = "none";
+
+    modal.style.display = "flex";
+}
+
+// ------------------- Core Functions -------------------
+
+// إشعار علوي
+function showNotification(message, type = "success") {
+    let notif = document.getElementById("notification");
+    if(!notif){
+        notif = document.createElement("div");
+        notif.id = "notification";
+        document.body.appendChild(notif);
+    }
+    notif.style.backgroundColor = type === "withdraw" || type === "error" ? "#f44336" : "#4caf50";
+    notif.textContent = message;
+    notif.style.top = "20px";
+    setTimeout(()=>{ notif.style.top = "-80px"; }, 4000);
+}
+
+async function fetchUsers() {
+    try {
+        const res = await fetch("/api/users");
+        const data = await res.json();
+        allUsers = data.users || [];
+        renderUsers(allUsers);
+    } catch(err){ 
+        console.error("Fetch Users Error:", err);
+        showCustomAlert("⚠️ فشل جلب بيانات المستخدمين. تحقق من اتصال API.", "error");
+    }
+}
+
+function renderUsers(users) {
+    const container = document.getElementById("usersContainer");
+    
+    // If table doesn't exist, create it
+    if (!container.querySelector('.users-table')) {
+        container.innerHTML = `
+            <table class="users-table">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>الاسم</th>
+                    <th>البريد الإلكتروني</th>
+                    <th>الرصيد ($)</th>
+                    <th>إجمالي السحب ($)</th>
+                    <th>حالة الحساب</th>
+                    <th>إجراءات</th>
+                </tr>
+                </thead>
+                <tbody id="usersBody"></tbody>
+            </table>
+        `;
+    }
+    const tbody = document.getElementById("usersBody");
+    tbody.innerHTML = ""; // Clear existing rows
+
+    // تحديد بداية ونهاية الصفحة
+    const start = (currentPage - 1) * usersPerPage;
+    const end = start + usersPerPage;
+    const paginatedUsers = users.slice(start, end);
+
+    if (paginatedUsers.length === 0 && users.length > 0) {
+        // إذا كانت الصفحة الحالية فارغة (حدثت بعد فلترة أو حذف)، ارجع للصفحة الأولى
+        currentPage = 1;
+        renderUsers(users);
+        return;
+    }
+
+    paginatedUsers.forEach(u => {
+        const row = document.createElement("tr");
+        const blockText = u.is_blocked ? "محظور" : "نشط";
+        const blockStyle = u.is_blocked ? "color: #f44336; font-weight: bold;" : "color: #4caf50;";
+
+        row.innerHTML = `
+            <td>${u.id}</td>
+            <td>${u.name}</td>
+            <td>${u.email}</td>
+            <td class="user-balance">${u.balance}</td>
+            <td class="user-spent">${u.total_spent || 0}</td>
+            <td style="${blockStyle}">${blockText}</td>
+            <td style="display: flex; justify-content: center; gap: 5px;">
+                <button class="add-balance">إضافة رصيد</button>
+                <button class="withdraw">سحب رصيد</button>
+                <button class="block-btn">حظر</button>
+            </td>
+        `;
+        tbody.appendChild(row);
+
+        // ربط الأحداث بالدوال التي تفتح الـ Modal
+        row.querySelector(".add-balance").addEventListener("click", () => openBalanceModal(u, "add"));
+        row.querySelector(".withdraw").addEventListener("click", () => openBalanceModal(u, "withdraw"));
+        row.querySelector(".block-btn").addEventListener("click", () => openBlockModal(u));
+    });
+
+    renderPagination(users.length);
+}
+
+// 🔹 Pagination
+function renderPagination(totalUsers) {
+    const pagination = document.getElementById("pagination");
+    pagination.innerHTML = "";
+    const totalPages = Math.ceil(totalUsers / usersPerPage);
+
+    for (let i = 1; i <= totalPages; i++) {
+        const btn = document.createElement("button");
+        btn.textContent = i;
+        if (i === currentPage) btn.classList.add("active");
+        btn.addEventListener("click", () => {
+            currentPage = i;
+            // يجب أن نفلتر أولاً ثم نعرض، لذا نحصل على Query من مربع البحث
+            const query = document.getElementById("searchInput").value.trim().toLowerCase();
+            filterUsers(query);
+        });
+        pagination.appendChild(btn);
+    }
+}
+
+function filterUsers(query) {
+    const filtered = allUsers.filter(u =>
+        u.name.toLowerCase().includes(query) ||
+        u.email.toLowerCase().includes(query) ||
+        u.id.toString().includes(query)
+    );
+    currentPage = 1;
+    renderUsers(filtered);
+}
+
+// ------------------- Modal Action Handlers -------------------
+
+async function handleBalanceConfirmation() {
+    const { user, type } = currentModalAction;
+    const amount = parseFloat(modalInputAmount.value);
+    
+    // 1. Validation
+    if(isNaN(amount) || amount <= 0) {
+        return showCustomAlert("الرجاء إدخال مبلغ صالح أكبر من صفر.", "error");
+    }
+    if (type === "withdraw" && amount > user.balance) {
+        return showCustomAlert("لا يمكن سحب هذا المبلغ، الرصيد الحالي غير كافٍ.", "error");
+    }
+
+    const newBalance = type === "add" ? user.balance + amount : user.balance - amount;
+    const newSpent = type === "withdraw" ? (user.total_spent || 0) + amount : user.total_spent || 0;
+    
+    modal.style.display = "none"; // Close modal before API call
+    
+    // 2. API Call
+    try {
+        const res = await fetch("/api/update_balance", {
+            method: "PUT",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({user_id: user.id, new_balance: newBalance, new_spent: newSpent})
+        });
+        const data = await res.json();
+        
+        if(res.status !== 200 || data.error) {
+            return showCustomAlert(`⚠️ خطأ في تحديث الرصيد: ${data.error || 'فشل غير محدد'}`, "error");
+        }
+
+        // 3. Local Update and Render
+        user.balance = newBalance;
+        user.total_spent = newSpent;
+        renderUsers(allUsers); // Re-render to update the table
+        
+        const message = type === "add" ? `تم إضافة ${amount} $ للمستخدم ${user.name}` : `تم سحب ${amount} $ من المستخدم ${user.name}`;
+        showNotification(message, type);
+
+    } catch(err){
+        console.error("Update Balance API Error:", err);
+        showCustomAlert("⚠️ حدث خطأ أثناء تحديث الرصيد. تحقق من اتصال الشبكة.", "error");
+    }
+}
+
+async function handleBlockConfirmation() {
+    const { user } = currentModalAction;
+    const isBlocking = !user.is_blocked; // الحالة الجديدة
+    
+    modal.style.display = "none"; // Close modal before API call
+
+    // 1. API Call
+    try {
+        const res = await fetch("/api/block_user", {
+            method: "PUT",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({user_id: user.id, block: isBlocking})
+        });
+        const data = await res.json();
+
+        if(res.status !== 200 || data.error) {
+            return showCustomAlert(`⚠️ خطأ في تحديث حالة الحظر: ${data.error || 'فشل غير محدد'}`, "error");
+        }
+
+        // 2. Local Update and Render
+        user.is_blocked = isBlocking;
+        renderUsers(allUsers); // Re-render to update the table and button text
+        
+        const message = `✅ تم ${isBlocking ? "حظر" : "إلغاء الحظر"} المستخدم ${user.name}`;
+        showNotification(message, "success");
+
+    } catch(err) {
+        console.error("Block User API Error:", err);
+        showCustomAlert("⚠️ حدث خطأ أثناء تحديث حالة الحظر. تحقق من اتصال الشبكة.", "error");
+    }
+}
+
+
+// ------------------- Event Listeners -------------------
+document.addEventListener("DOMContentLoaded", () => {
+    fetchUsers();
+    
+    // Search input event listener
+    const searchInput = document.getElementById("searchInput");
+    searchInput.addEventListener("input", () => {
+        const query = searchInput.value.trim().toLowerCase();
+        filterUsers(query);
+    });
+});
+</script>
+
+</body>
+</html>

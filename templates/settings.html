@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<style>
+
+  body {
+    background-color: #121212;
+    font-family: 'Cairo', sans-serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+input[type="password"] {
+    background-color: #3b3d40 !important;
+    color: white !important;
+    -webkit-text-security: disc !important; /* يخليها نفس شكل النجوم */
+}
+
+.card {
+    background: #161616;
+    border-radius: 20px;
+    padding: 30px;
+    width: 600px;
+    height: 600px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    text-align: center;
+}
+
+.card img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 3px solid #3b3d40;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    outline: none;
+    border-radius: 20px;
+    margin: 15px 0;
+    margin-right: -10px;
+    background-color: #3b3d40 !important; /* ✅ إجبار اللون */
+    color: white !important;
+    text-align: center;
+}
+
+button {
+    background-color: #350043;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 20px;
+    margin: 10px;
+    margin-right: 0px;
+    width: 100%;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #550066;
+}
+
+h3 {
+    margin: 10px 0 5px 0;
+}
+
+</style>
+
+
+<header class="topbar">
+    <div class="right-section">
+        <img src="{{ url_for('static', filename='png/logo1.png') }}" alt="شعار" class="logo">
+    </div>
+
+    
+
+    <div class="left-section">
+        <button id="menu-toggle" class="icon-btn">☰</button>
+    </div>
+</header>
+
+<aside class="sidebar">
+    <div class="user-info">
+        <img src="{{ url_for('static', filename='png/avatar.png') }}" alt="صورة المستخدم" />
+
+        <h3 class="username">{{ username }}</h3>
+        <span class="user-id">#{{ user_id }}</span>
+        <p class="balance">{{ "%.2f"|format(balance) }} $</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="user-buttons">
+        <button onclick="support_telegram()"><img src="{{ url_for('static', filename='png/telegram_sopport.png') }}" alt="صورة المستخدم" /></button>
+        <button onclick="support_whatsapp()"><img src="{{ url_for('static', filename='png/whatsapp_sopport.png') }}" alt="صورة المستخدم" /></button>
+    </div>
+
+    <div class="divider"></div>
+    <nav class="menu">
+        <button onclick="window.location.href = '/dashboard';">🏠 الرئيسية</button>
+        <button onclick="window.location.href = '/add'">➕ إضافة رصيد</button>
+        <button onclick="window.location.href = '/payments'">📜 دفعاتي</button>
+        <button onclick="window.location.href = '/cart'">🛒 طلباتي</button>
+        <button onclick="window.location.href = '/settings'">⚙️ الإعدادات</button>
+        <button onclick="window.location.href = '/about'">ℹ️ من نحن</button>
+    </nav>
+    
+    <div class="divider"></div>
+
+</aside>
+    <!-- شريط عادي -->
+        <div class="color-bar"></div>
+  <title>إعدادات الحساب</title>
+</head>
+<body>
+  <div class="card">
+    <img src="{{ url_for('static', filename='png/avatar.png') }}" alt="صورة المستخدم" />
+    <h2>إعدادات الحساب</h2>
+
+    <h3>اسم المستخدم</h3>
+    <input type="text" id="username" disabled>
+
+    <h3>البريد الإلكتروني</h3>
+    <input type="text" id="email" disabled>
+
+    <h3>كلمة المرور الجديدة</h3>
+    <input type="text" id="password" placeholder="********">
+
+    <button onclick="saveChanges()">💾 حفظ التعديلات</button>
+  </div>
+
+<script>
+  const passwordInput = document.getElementById("password");
+  let realPassword = ""; // نخزن الكلمة الحقيقية
+
+  passwordInput.addEventListener("input", (e) => {
+    const newVal = e.target.value;
+
+    if (newVal.length < realPassword.length) {
+      // حذف حرف
+      realPassword = realPassword.slice(0, -1);
+    } else {
+      // إضافة حرف
+      const addedChar = newVal[newVal.length - 1];
+      realPassword += addedChar;
+    }
+
+    // عرض النقاط
+    e.target.value = '•'.repeat(realPassword.length);
+  });
+
+  async function loadUserData() {
+    const res = await fetch('/api/users');
+    const data = await res.json();
+    const users = data.users;
+    const currentUser = users.find(u => u.name === "{{ username }}");
+    if (currentUser) {
+      document.getElementById('username').value = currentUser.name;
+      document.getElementById('email').value = currentUser.email;
+      // لا تضع كلمة المرور عند التحميل
+      passwordInput.value = '';
+      realPassword = '';
+    }
+  }
+
+  async function saveChanges() {
+    const username = document.getElementById('username').value.trim();
+    const password = realPassword.trim(); // القيمة الحقيقية فقط
+
+    if (!password) {
+      alert("لم يتم إدخال كلمة مرور جديدة.");
+      return;
+    }
+
+    const res = await fetch('/api/update_user', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password })
+    });
+
+    const result = await res.json();
+    alert(result.message || result.error || "تم الإرسال.");
+  }
+
+  loadUserData();
+
+const menuToggle = document.getElementById("menu-toggle");
+    menuToggle.addEventListener("click", () => {
+        document.body.classList.toggle("sidebar-hidden");
+    });
+
+</script>
+</body>
+</html>

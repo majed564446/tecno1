@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>تسجيل دخول المسؤول</title>
+</head>
+<body>
+<h1>تسجيل دخول المسؤول</h1>
+<form method="POST" action="{{ url_for('admin_login') }}">
+    <label>البريد الإلكتروني:</label>
+    <input type="text" name="email" required>
+    <br>
+    <label>كلمة المرور:</label>
+    <input type="password" name="password" required>
+    <br>
+    <button type="submit">تسجيل دخول</button>
+</form>
+</body>
+</html>

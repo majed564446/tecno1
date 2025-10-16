@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>متجر الألعاب</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+.logo {
+    height: 170px;   /* ارتفاع مناسب */
+    object-fit: contain;
+    margin-right: 20px;
+    margin-top: -50px;
+}
+.logo-labels {
+  display: flex;
+  flex-direction: row;  /* جنب بعض */
+  gap: 6px;             /* مسافة صغيرة بين الكلمتين */
+  margin-top: -30px;      /* تحت اللوغو */
+  margin-right: 20px;   /* محاذاة مع اللوغو */
+}
+
+.logo-labels .label-code {
+  color: #ffffff;        /* أبيض */
+  font-weight: 700;
+  font-size: 18px;
+  font-family: 'Tajawal', sans-serif;
+}
+
+.logo-labels .label-design {
+  color: #7fc4ff;        /* أزرق فاتح */
+  font-weight: 700;
+  font-size: 18px;
+  font-family: 'Tajawal', sans-serif;
+}
+
+/* استجابة للشاشات الصغيرة */
+@media (max-width: 480px) {
+  .logo-labels .label-code { font-size: 16px; }
+  .logo-labels .label-design { font-size: 14px; }
+}
+
+</style>
+</head>
+<body>
+<script>
+    
+    function support_telegram() {
+    window.open("https://t.me/majedsitaji", "_blank");
+}
+
+function support_whatsapp() {
+    window.open("https://wa.me/0959301774", "_blank");
+}
+
+
+    function mycoin() {
+        alert("هذه وظيفة My Coin - أضف الوظيفة هنا.");
+    }
+
+    // Toggle Sidebar
+</script>
+
+<header class="topbar">
+    <div class="right-section">
+        <img src="{{ url_for('static', filename='png/logo1.png') }}" alt="شعار" class="logo">
+    </div>
+    <div class="left-section">
+        <button id="menu-toggle" class="icon-btn">☰</button>
+    </div>
+</header>
+
+<aside class="sidebar">
+    <div class="user-info">
+        <img src="{{ url_for('static', filename='png/avatar.png') }}" alt="صورة المستخدم" />
+
+        <h3 class="username">{{ username }}</h3>
+        <span class="user-id">#{{ user_id }}</span>
+        <p class="balance">{{ "%.2f"|format(balance) }} $</p>
+    </div>
+    <div class="divider"></div>
+    <div class="user-buttons">
+        <button onclick="support_telegram()"><img src="{{ url_for('static', filename='png/telegram_sopport.png') }}" alt="صورة المستخدم" /></button>
+        <button onclick="support_whatsapp()"><img src="{{ url_for('static', filename='png/whatsapp_sopport.png') }}" alt="صورة المستخدم" /></button>
+    </div>
+    <div class="divider"></div>
+    <nav class="menu">
+        <button onclick="window.location.href = '/dashboard';">🏠 الرئيسية</button>
+        <button onclick="window.location.href = '/add'">➕ إضافة رصيد</button>
+        <button onclick="window.location.href = '/payments'">📜 دفعاتي</button>
+        <button onclick="window.location.href = '/cart'">🛒 طلباتي</button>
+        <button onclick="window.location.href = '/settings'">⚙️ الإعدادات</button>
+        <button onclick="window.location.href = '/about'">ℹ️ من نحن</button>
+    </nav>
+
+        
+    <div class="divider"></div>
+
+    <div class="right-section">
+        <img src="{{ url_for('static', filename='png/logo.png') }}" alt="شعار" class="logo">
+        <div class="logo-labels">
+            <div class="logo-labels">
+            <span class="label-code">برمجة</span>
+            <span class="label-design">و تصميم</span>
+            </div>
+      
+            </div>
+
+    </div>
+</aside>
+
+<div class="color-bar"></div>
+
+<main>
+    <div class="search-container-game">
+        <input type="text" id="searchInput" placeholder="ابحث...">
+    </div>
+    <div id="searchResult"></div>
+
+    <section class="button-grid" id="gamesGrid"></section>
+</main>
+
+<div id="orderModal" class="order-wrapper" style="display:none;">
+    <div class="order-card">
+        <img id="orderImage" src="" alt="صورة الطلب" class="order-image">
+        <div id="orderTitle" class="order-title"></div>
+        <div id="calculatedPrice" class="order-price"></div>
+        <input type="number" class="order-input" id="quantity" value="1" min="1" oninput="calculatePrice()">
+        <div id="orderWarning" class="order-warning"></div>
+        <div class="order-buttons">
+            <button class="approve" onclick="buyOrder()">✔️ شراء</button>
+            <button class="reject" onclick="cancelOrder()">❌ إلغاء</button>
+        </div>
+    </div>
+</div>
+
+<script>
+function logout() { window.location.href = "/logout"; }
+function mycoin() { showNotification("هذه وظيفة My Coin - أضف الوظيفة هنا.", "error"); }
+
+// إشعارات
+function showNotification(message, type="info"){
+    let notif = document.getElementById("notification");
+    if(!notif){
+        notif = document.createElement("div");
+        notif.id = "notification";
+        notif.style.position = "fixed";
+        notif.style.top = "-80px"; 
+        notif.style.left = "50%";
+        notif.style.transform = "translateX(-50%)";
+        notif.style.padding = "12px 20px";
+        notif.style.borderRadius = "0 0 12px 12px";
+        notif.style.width = "90%";
+        notif.style.maxWidth = "500px";
+        notif.style.display = "flex";
+        notif.style.alignItems = "center";
+        notif.style.justifyContent = "center";
+        notif.style.gap = "10px";
+        notif.style.color = "white";
+        notif.style.fontWeight = "bold";
+        notif.style.zIndex = 2000;
+        notif.style.boxShadow = "0 4px 12px rgba(0,0,0,0.3)";
+        notif.style.transition = "top 0.5s ease";
+        document.body.appendChild(notif);
+    }
+    notif.innerHTML = "";
+
+    if(type==="success"){
+        const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
+        svg.setAttribute("width","30");
+        svg.setAttribute("height","30");
+        svg.setAttribute("viewBox","0 0 52 52");
+        const circle = document.createElementNS("http://www.w3.org/2000/svg","circle");
+        circle.setAttribute("cx","26");
+        circle.setAttribute("cy","26");
+        circle.setAttribute("r","25");
+        circle.setAttribute("fill","none");
+        circle.setAttribute("stroke","white");
+        circle.setAttribute("stroke-width","4");
+        circle.style.strokeDasharray="157";
+        circle.style.strokeDashoffset="157";
+        circle.style.transition="stroke-dashoffset 0.6s ease-out";
+        const check = document.createElementNS("http://www.w3.org/2000/svg","path");
+        check.setAttribute("fill","none");
+        check.setAttribute("stroke","white");
+        check.setAttribute("stroke-width","5");
+        check.setAttribute("d","M14 27 l7 7 l17 -17");
+        check.style.strokeDasharray="40";
+        check.style.strokeDashoffset="40";
+        check.style.transition="stroke-dashoffset 0.4s ease-out 0.6s";
+        svg.appendChild(circle);
+        svg.appendChild(check);
+        notif.appendChild(svg);
+        setTimeout(()=>{ circle.style.strokeDashoffset="0"; },100);
+        setTimeout(()=>{ check.style.strokeDashoffset="0"; },700);
+    }
+
+    const span = document.createElement("span");
+    span.innerText = message;
+    notif.appendChild(span);
+
+    if(type==="success") notif.style.backgroundColor="#4caf50";
+    else if(type==="error") notif.style.backgroundColor="#e53935";
+    else notif.style.backgroundColor="#333";
+
+    notif.style.top="0px";
+    setTimeout(()=>{ notif.style.top="-80px"; },4000);
+}
+
+// بيانات الألعاب
+const games=[
+    { name:"سيرياتيل كاش", image:"/static/png/syrcash.png", basePrice:0.0001124, minQty:10000 },
+    { name:"بايير", image:"/static/png/payeer.png", basePrice:0.012, minQty:60 },
+    { name:"شام كاش سوري", image:"/static/png/shamcash_sy.png", basePrice:0.009, minQty:1000 },
+    { name:"شام كاش دولار", image:"/static/png/shamcash_$.png", basePrice:0.009, minQty:1000 },
+    { name:"ام تي ان كاش", image:"/static/png/mtncash.png", basePrice:0.009, minQty:1000 }
+
+];
+
+let currentGame=null;
+
+const grid=document.getElementById("gamesGrid");
+function renderGames(filteredGames){
+    grid.innerHTML="";
+    filteredGames.forEach((game,index)=>{
+        const div=document.createElement("div");
+        div.className="grid-button-game";
+        div.innerHTML=`<img src="${game.image}" alt="${game.name}"><p>${game.name}</p>`;
+        div.onclick=()=>openOrderCard(index);
+        grid.appendChild(div);
+    });
+}
+renderGames(games);
+
+// البحث
+document.getElementById("searchInput").addEventListener("input", function(){
+    const term=this.value.toLowerCase();
+    const filtered=games.filter(g=>g.name.toLowerCase().includes(term));
+    renderGames(filtered);
+});
+
+// فتح المودال
+function openOrderCard(index){
+    const game=games[index];
+    if(!game) return;
+    currentGame=game;
+    document.getElementById("orderTitle").innerText=game.name;
+    document.getElementById("orderImage").src=game.image;
+    const quantityInput=document.getElementById("quantity");
+    quantityInput.value=game.minQty;
+    calculatePrice();
+    document.getElementById("orderModal").style.display="flex";
+}
+
+// حساب السعر والتحذير
+function calculatePrice(){
+    if(!currentGame) return;
+    const qty=parseInt(document.getElementById("quantity").value)||0;
+    const totalPrice=(qty*currentGame.basePrice).toFixed(2);
+    document.getElementById("calculatedPrice").innerText=`السعر: ${totalPrice} $`;
+    const warning=document.getElementById("orderWarning");
+    warning.innerText=(qty<currentGame.minQty)?`⚠️ الحد الأدنى للكمية: ${currentGame.minQty}`:"";
+}
+
+// تعطيل الصفحة بالكامل
+function disableUI(){
+    const overlay=document.createElement("div");
+    overlay.id="disableOverlay";
+    overlay.style.position="fixed";
+    overlay.style.top="0";
+    overlay.style.left="0";
+    overlay.style.width="100%";
+    overlay.style.height="100%";
+    overlay.style.background="rgba(0,0,0,0.3)";
+    overlay.style.zIndex="99999";
+    overlay.style.cursor="not-allowed";
+    document.body.appendChild(overlay);
+}
+
+// شراء الطلب
+async function buyOrder(){
+    if(!currentGame) return;
+    const qty=parseInt(document.getElementById("quantity").value)||0;
+    const buyBtn=document.querySelector(".approve");
+    const qtyInput=document.getElementById("quantity");
+    buyBtn.disabled=true;
+    qtyInput.disabled=true;
+
+    if(qty<currentGame.minQty){
+        showNotification(`لا يمكنك الطلب بأقل من ${currentGame.minQty}`,"error");
+        buyBtn.disabled=false;
+        qtyInput.disabled=false;
+        return;
+    }
+
+    const totalPrice=(qty*currentGame.basePrice).toFixed(2);
+    const orderData={game:currentGame.name,title:currentGame.name,quantity:qty,price:parseFloat(totalPrice),image:currentGame.image};
+
+    try{
+        const res=await fetch("/api/add_order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(orderData)});
+        const data=await res.json();
+
+        if(data.success){
+            disableUI();
+            showNotification(`✅ تم إرسال الطلب بنجاح!\n${currentGame.name}`,"success");
+            document.getElementById("orderModal").style.display="none";
+            setTimeout(()=>{ window.location.href="/dashboard"; },5000);
+        } else{
+            showNotification(data.error||"حدث خطأ","error");
+            buyBtn.disabled=false;
+            qtyInput.disabled=false;
+        }
+    } catch(err){
+        showNotification(err.message||err,"error");
+        buyBtn.disabled=false;
+        qtyInput.disabled=false;
+    }
+}
+
+// إلغاء الطلب
+function cancelOrder(){
+    document.getElementById("orderModal").style.display="none";
+    if(currentGame){
+        document.getElementById("quantity").value=currentGame.minQty;
+        calculatePrice();
+    }
+}
+
+// Toggle Sidebar
+document.getElementById("menu-toggle").addEventListener("click",()=>{document.body.classList.toggle("sidebar-hidden");});
+
+// إغلاق عند الضغط على الخلفية
+const modal=document.getElementById("orderModal");
+window.addEventListener("click",function(event){if(event.target===modal) cancelOrder();});
+</script>
+
+</body>
+</html>

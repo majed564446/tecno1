@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Card | اضافة رصيد</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+
+
+<body>
+    <!-- الهيدر -->
+<style>
+.logo {
+    height: 170px;   /* ارتفاع مناسب */
+    object-fit: contain;
+    margin-right: 20px;
+    margin-top: -50px;
+}
+.logo-labels {
+  display: flex;
+  flex-direction: row;  /* جنب بعض */
+  gap: 6px;             /* مسافة صغيرة بين الكلمتين */
+  margin-top: -30px;      /* تحت اللوغو */
+  margin-right: 20px;   /* محاذاة مع اللوغو */
+}
+.logo-labels .label-code {
+  color: #ffffff;        /* أبيض */
+  font-weight: 700;
+  font-size: 18px;
+  font-family: 'Tajawal', sans-serif;
+}
+
+.logo-labels .label-design {
+  color: #7fc4ff;        /* أزرق فاتح */
+  font-weight: 700;
+  font-size: 18px;
+  font-family: 'Tajawal', sans-serif;
+}
+
+/* استجابة للشاشات الصغيرة */
+@media (max-width: 480px) {
+  .logo-labels .label-code { font-size: 16px; }
+  .logo-labels .label-design { font-size: 14px; }
+}
+
+</style>
+<!-- الهيدر -->
+<header class="topbar">
+    <div class="right-section">
+        <img src="{{ url_for('static', filename='png/logo1.png') }}" alt="شعار" class="logo">
+    </div>
+
+    <div class="left-section">
+        <button id="menu-toggle" class="icon-btn">☰</button>
+    </div>
+</header>
+
+<!-- الشريط الجانبي -->
+<aside class="sidebar">
+    <div class="user-info">
+        <img src="{{ url_for('static', filename='png/avatar.png') }}" alt="صورة المستخدم" />
+
+        <h3 class="username">{{ username }}</h3>
+        <span class="user-id">#{{ user_id }}</span>
+        <p class="balance">{{ "%.2f"|format(balance) }} $</p>
+    </div>
+
+
+    <div class="divider"></div>
+
+    <div class="user-buttons">
+        <button onclick="support_telegram()"><img src="{{ url_for('static', filename='png/telegram_sopport.png') }}" alt="صورة المستخدم" /></button>
+        <button onclick="support_whatsapp()"><img src="{{ url_for('static', filename='png/whatsapp_sopport.png') }}" alt="صورة المستخدم" /></button>
+    </div>
+
+    <div class="divider"></div>
+    <nav class="menu">
+        <button onclick="window.location.href = '/dashboard';">🏠 الرئيسية</button>
+        <button onclick="window.location.href = '/add'">➕ إضافة رصيد</button>
+        <button onclick="window.location.href = '/payments'">📜 دفعاتي</button>
+        <button onclick="window.location.href = '/cart'">🛒 طلباتي</button>
+        <button onclick="window.location.href = '/settings'">⚙️ الإعدادات</button>
+        <button onclick="window.location.href = '/about'">ℹ️ من نحن</button>
+    </nav>
+
+
+    
+    <div class="divider"></div>
+
+    <div class="right-section">
+        <img src="{{ url_for('static', filename='png/logo.png') }}" alt="شعار" class="logo">
+        <div class="logo-labels">
+            <div class="logo-labels">
+            <span class="label-code">برمجة</span>
+            <span class="label-design">و تصميم</span>
+            </div>
+      
+            </div>
+
+    </div>
+</aside>
+    <!-- شريط عادي -->
+        <div class="color-bar"></div>
+    <!-- المحتوى الرئيسي -->
+    <main>
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="ابحث...">
+    </div>
+
+    <div id="searchResult"></div>
+
+
+        
+        
+    </main>
+    <main>
+    <section class="button-grid">
+        <div class="grid-button-game" onclick="openOrderCard(1)">
+            <img src="{{ url_for('static', filename='png/syrcash.png') }}" alt="سيرياتيل كاش">
+            <p>سيرياتيل كاش</p>
+        </div>
+
+        <div class="grid-button-game" onclick="openOrderCard(2)">
+            <img src="{{ url_for('static', filename='png/mtncash.png') }}" alt="ام تي ان كاش">
+            <p>ام تي ان كاش</p>
+        </div>
+
+        <div class="grid-button-game" onclick="openOrderCard(3)">
+            <img src="{{ url_for('static', filename='png/shamcash_sy.png') }}" alt="شام كاش سوري">
+            <p>شام كاش سوري</p>
+        </div>
+        <div class="grid-button-game" onclick="openOrderCard(4)">
+            <img src="{{ url_for('static', filename='png/shamcash_$.png') }}" alt=" شام كاش دولار">
+            <p> شام كاش دولار</p>
+        </div>
+
+        <div class="grid-button-game" onclick="openOrderCard(5)">
+            <img src="{{ url_for('static', filename='png/payeer.png') }}" alt="payeer">
+            <p>payeer</p>
+        </div>
+    </section>
+</main>
+
+    <!-- مكان عرض النتائج -->
+    <div id="menu-result"></div>
+    <div id="button-result"></div>
+
+    <!-- سكريبت -->
+    <script src="{{ url_for('static', filename='js/add.js') }}"></script>
+
+    <!-- Order Modal -->
+<div id="orderModal" class="order-wrapper">
+    <div class="order-card">
+        <img src="" alt="صورة اللعبة" class="order-image" id="orderImage">
+        <h3 class="order-title" id="orderTitle">عنوان الطلب</h3>
+        <p class="order-price" id="orderPrice">يرجى التحويل على المحفظة التالية</p>
+
+        <input type="number" placeholder="المبلغ المحول" class="order-input" id="orderAmount">
+        <input type="text" placeholder="رقم عملية التحويل" class="order-input" id="orderTxid">
+
+        <div class="order-buttons">
+            <button onclick="buyOrder()">شراء</button>
+            <button onclick="cancelOrder()">إلغاء</button>
+        </div>
+    </div>
+</div>
+
+<script></script>
+</body>
+</html>

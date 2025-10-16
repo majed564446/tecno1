@@ -1,0 +1,1237 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@700&family=Roboto:wght@400;500&family=Tajawal:wght@400;700&display=swap');
+.button-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 300px); /* مضاعفة الحجم (200px × 2) */
+    gap: 110px;
+    justify-content: center; /* لتوسيط الشبكة */
+ }
+
+/* شاشات الجوال الصغيرة جدًا */
+/* شاشات الجوال الصغيرة جدًا */
+.grid-button {
+    margin: 1px;
+    border: 2px solid black;
+    color: white;
+    border-radius: 30px;
+    margin-bottom: 100px;
+    margin-right: -45px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    height: 385px;
+    width: 400px;
+    aspect-ratio: 1 / 1;  /* يحافظ على المربع */
+          /* يمنع الصورة تطلع برا */
+}
+.logo { height: 170px; object-fit: contain; margin-top: 40px; margin-right: 15px; }
+.order-warning { color: #e53935; font-weight: bold; margin-top: 5px; }
+/* إخفاء أزرار spinner في input type=number */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+.grid-button-game{
+    margin: 1px;
+    border: 2px solid black;
+    color: white;
+    margin-top: -150px;
+    border-radius: 30px;
+    margin-bottom: 100px;
+    margin-right: -45px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    height: 385px;
+    width: 400px;
+    aspect-ratio: 1 / 1;  /* يحافظ على المربع */
+          /* يمنع الصورة تطلع برا */
+}
+.grid-button-game img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;   /* يغطي المربع كامل بدون فراغ */
+    border-radius: 30px; /* نفس انحناء المربع */
+}
+
+
+.grid-button-game p {
+    font-size: 18px; /* يمكن زيادة حجم النص أيضًا ليتناسب مع المربعات الأكبر */
+    font-weight: bold;
+    text-align: center;
+    margin-top: 5px;
+}
+
+
+
+.grid-button-game:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.grid-button img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;   /* يغطي المربع كامل بدون فراغ */
+    border-radius: 30px; /* نفس انحناء المربع */
+}
+
+
+.grid-button p {
+    font-size: 18px; /* يمكن زيادة حجم النص أيضًا ليتناسب مع المربعات الأكبر */
+    font-weight: bold;
+    text-align: center;
+    margin-top: 5px;
+}
+
+
+
+.grid-button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+#button-result {
+    text-align: center;
+    margin-top: 20px;
+    font-weight: bold;
+    font-size: 18px;
+}
+/* ====== الخط الأساسي المستخدم في التصميم ====== */
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap');
+
+/* ====== إعدادات عامة ====== */
+body {
+    font-family: 'Tajawal', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #121212;
+    direction: rtl;
+}
+
+/* ====== الشريط الجانبي ====== */
+/* ====== الشريط الجانبي ====== */
+/* الشريط الجانبي */
+/* الشريط الجانبي */
+/* ===== Sidebar ===== */
+.sidebar {
+    font-family: 'Tajawal', sans-serif;
+    width: 260px;
+    background-color: #1f1f2e; /* لون أغمق هاديء */
+    padding: 25px 20px;
+    color: #f0f0f0;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    right: 0;
+    box-sizing: border-box;
+    overflow-y: auto;
+    z-index: 999;
+    border-left: 1px solid #333;
+    border-radius: 8px 0 0 8px;
+    transition: transform 0.3s ease-in-out, background 0.3s;
+    box-shadow: -2px 0 10px rgba(0,0,0,0.3);
+}
+
+/* عند إخفاء الشريط */
+body.sidebar-hidden .sidebar {
+    transform: translateX(110%);
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+    font-family: 'Tajawal', sans-serif;
+    width: 250px;
+    background-color: #1f1f2e; /* نفس اللون */
+    color: #f0f0f0;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    right: 0;
+    padding: 25px 20px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    border-left: 1px solid #2c2c44;
+    border-radius: 8px 0 0 8px;
+    box-shadow: -2px 0 12px rgba(0,0,0,0.4);
+    transition: transform 0.3s ease, background 0.3s;
+}
+
+/* عند إخفاء الشريط */
+body.sidebar-hidden .sidebar {
+    transform: translateX(105%);
+}
+
+/* ===== User Info ===== */
+.sidebar .user-info {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.sidebar .user-info img {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    border: 2px solid #333;
+    background: #2a2a3d;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+
+.sidebar .user-info h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 5px 0;
+}
+
+.sidebar .user-info p {
+    font-size: 14px;
+    color: #aaa;
+    margin: 0;
+}
+
+/* ===== Buttons ===== */
+.sidebar .user-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.sidebar .user-buttons button {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    background-color: #2a2a3d;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.sidebar .user-buttons button:hover {
+    background-color: #3a3a55;
+    transform: scale(1.1);
+}
+
+/* ===== Menu ===== */
+.sidebar .menu {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sidebar .menu button {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 10px;
+    background-color: #2a2a3d;
+    color: #f0f0f0;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.sidebar .menu button:hover {
+    background-color: #3a3a55;
+    transform: translateX(-5px);
+}
+
+
+
+/* ===== Header ===== */
+header.topbar {
+    position: fixed;
+    top: 0;
+    width: calc(100% - 250px);
+    height: 60px;
+    background-color: #1a1a2e;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 25px;
+    border-bottom: 1px solid #2c2c44;
+    z-index: 1000;
+    transition: width 0.3s ease, background 0.3s;
+}
+
+/* تمدد المحتوى عند إخفاء الشريط */
+body.sidebar-hidden main {
+    margin-right: 20px;
+}
+
+body.sidebar-hidden header.topbar {
+    width: calc(100% - 0px);
+}
+
+/* ===== Scrollbar Sidebar ===== */
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: #1f1f2e;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: #3a3a55;
+    border-radius: 3px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: #505075;
+}
+
+.icon-btn {
+    background: #1a0f1d;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 18px;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.icon-btn:hover {
+    background: #2a1b2e;
+}
+/* تابلت أو لابتوب صغير */
+
+.divider {
+    height: 1px;
+    background-color: #2b2b2d;
+    margin: 15px 0;
+}
+
+/* ====== معلومات المستخدم ====== */
+.user-info {
+    text-align: center;
+    margin-bottom: 25px;
+}
+.user-info .balance {
+    font-size: 20px;
+    font-weight: bold;
+    color: #fff;
+    margin: 10px 0;
+}
+
+.user-info img {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+    border: 2px solid #2b2b2d;
+    background: #1c1c1d;
+}
+
+.user-info h3 {
+    margin: 5px 0;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.user-info p {
+    font-size: 13px;
+    margin: 0;
+    color: #aaa;
+}
+
+.user-info select {
+    margin-top: 10px;
+    padding: 8px;
+    background-color: #1c1c1d;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    width: 100%;
+    font-size: 14px;
+}
+
+/* ====== الأزرار الدائرية (واتساب، انستغرام...) ====== */
+.user-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.user-buttons button {
+    background-color: #161719;
+    border: 4px solid #161719;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease-in-out;
+    overflow: hidden; /* هذا يمنع الصورة من الخروج خارج الدائرة */
+}
+
+.user-buttons button:hover {
+    background-color: #1f1f1f;
+    transform: scale(1.08);
+}
+
+.user-buttons img {
+    width: 40px;
+    height: 40px;
+    object-fit: cover; /* يملأ الصورة الدائرة بشكل متناسب ويقص الزوائد */
+}
+
+
+/* ====== قائمة التنقل (الأزرار) ====== */
+.menu {
+    margin-top: 20px;
+}
+
+.menu button {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin: 8px 0;
+    width: 100%;
+    padding: 12px 15px;
+    background-color: transparent;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background 0.2s ease-in-out;
+}
+
+.menu button:hover {
+    background-color: #2b2b2d;
+}
+
+.menu button img {
+    width: 20px;
+    height: 20px;
+    margin-left: 10px;
+}
+.menu button.active {
+    background-color: #2b2b2d; 
+    font-weight: bold;
+}
+
+
+/* ====== الوضع الداكن في الأسفل ====== */
+.toggle-dark-mode {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+    background-color: #1e1f21;
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-size: 15px;
+}
+
+.toggle-dark-mode input[type="checkbox"] {
+    accent-color: white;
+    width: 18px;
+    height: 18px;
+}
+
+
+
+.company-logo {
+    position: absolute;  /* أو fixed إذا تريد يبقى ظاهر عند التمرير */
+    top: -50px;           /* المسافة من أعلى الصفحة */
+    left: 20px;         /* المسافة من يمين الصفحة (استبدل بـ left إذا تريد يسار) */
+    width: 70px;        /* عرض اللوغو */
+    height: auto;        /* يحافظ على نسبة الطول والعرض */
+    z-index: 1000;       /* لتكون فوق باقي العناصر */
+}
+
+.image-carousel {
+    width: 100%;
+    height: 350px;
+    margin: 10px;
+    margin-top: -50px;
+    overflow: hidden;
+    border-radius: 10px;
+    background-color: #222;
+    position: relative;
+}
+
+.carousel-track {
+    display: flex;              /* خلي الصور جنب بعض */
+    transition: transform 0.5s ease-in-out;
+    height: 100%;
+}
+
+.carousel-item {
+    min-width: 100%;            /* كل صورة تاخد عرض الكاروسيل */
+    height: 100%;
+}
+
+.carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* شريط الكلمات المتحرك */
+.marquee-container {
+    overflow: hidden;           
+    white-space: nowrap;        
+    width: 1630px;                  /* عرض مناسب للشريط */
+    max-height: 50px;
+    margin: 10px auto;           /* محاذاة للشاشة بالكامل */
+    background-color: #333;      /* خلفية داكنة */
+    padding: 0px 1px;           /* ارتفاع الشريط قليل */
+    border-radius: 25px;         /* انحناءات متوسطة */
+    box-sizing: border-box;
+    font-size: 16px;             /* حجم الخط واضح */
+    font-weight: 700;            /* خط متوسط */
+    color: #ffffff;     
+    border: 2px solid rgb(92, 83, 83);
+         /* لون النص أبيض للوضوح */
+}
+
+/* النص المتحرك */
+.marquee-text {
+    display: inline-block;
+    white-space: nowrap;
+    animation: scroll-left 25s linear infinite;
+}
+
+/* الحركة من اليسار لليمين */
+@keyframes scroll-left {
+    -100% { transform: translateX(0%); }   /* بداية النص خارج اليسار */
+    0% { transform: translateX(-230%); }  /* نهاية النص خارج اليمين */
+}
+
+header {
+    background-color: #1a0c1e;
+    color: black;
+    padding: 10px 20px;
+    position: fixed;        /* يجعل الهيدر ثابت */
+    top: 0;
+    left: 0;
+    width: calc(100% - 220px); /* خصم عرض الشريط الجانبي */
+    z-index: 1000;          /* فوق باقي العناصر */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+}
+/* عند إخفاء الشريط الجانبي */
+body.sidebar-hidden .sidebar {
+    transform: translateX(100%); /* يخفي الشريط */
+}
+
+
+
+/* لإعطاء مساحة للمحتوى تحت الهيدر */
+main {
+    margin-top: 100px;      /* ارتفاع الهيدر تقريبا */
+    margin-right: 240px;    /* مساحة للشريط الجانبي الثابت */
+    padding: 20px;
+}
+
+.company-logo {
+    height: 65px;
+    width: auto;
+}
+    
+
+.header-buttons {
+    
+    display: flex;
+    gap: 10px;
+    margin-right: auto; /* هذه الخاصية تجبر الزرين على الانتقال للجانب الأيمن */
+}
+
+.header-buttons button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+}   
+
+.header-buttons img {
+    width: 50px;
+    height: 50px;
+}
+
+
+
+.search-container {
+  position: relative;
+  z-index: 2;
+  width: 70%;
+  margin: 15px auto;
+  background-color: #333; /* نفس لون الشريط */
+  padding: 10px 10px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  height: 30px;
+  margin-bottom: 30px;
+}
+
+.search-container input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 13px;
+  outline: none;
+}
+
+
+.search-container-game {
+  position: relative;
+  z-index: 2;
+  width: 70%;
+  margin: 15px auto;
+  background-color: #333; /* نفس لون الشريط */
+  padding: 10px 10px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  height: 30px;
+  margin-bottom: 170px;
+}
+
+.search-container-game input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 13px;
+  outline: none;
+}
+
+
+/* الخلفية العامة للـ modal */
+.modal {
+  display: none; /* مخفي افتراضياً */
+  position: fixed;
+  z-index: 10000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5); /* خلفية شفافة */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* صندوق المحتوى */
+.modal-content {
+  background-color: #161719;
+  padding: 20px;
+  border-radius: 15px;
+  width: 600px; 
+  height: 500px;      /* عرض متوسط */
+  max-width: 90%;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  position: relative;
+}
+
+/* زر الإغلاق */
+.close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 24px;
+  cursor: pointer;
+}
+/* ======================================================== */
+/* 💎 ORDER WRAPPER & CARD - تصميم البطاقة الفاخرة المحدثة 💎 */
+/* (مطابق للشكل المطلوب مع التعديلات الجمالية)             */
+/* ======================================================== */
+
+.order-wrapper {
+    /* الخلفية والتوسيط والحركة */
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+
+    backdrop-filter: blur(8px); /* تأثير الضبابية */
+    -webkit-backdrop-filter: blur(8px);
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease-out, visibility 0.4s ease-out;
+}
+
+.order-wrapper.is-visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.order-card {
+    /* شكل وحجم البطاقة الأساسي */
+    width: 380px;
+    max-width: 90%;
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+    border-radius: 20px; /* حواف دائرية مشابهة للصورة */
+    padding: 25px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), /* ظل عميق */
+                0 0 0 1px rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    /* حركة الدخول */
+    transform: translateY(20px) scale(0.98);
+    opacity: 0;
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                opacity 0.4s ease-out;
+}
+
+.order-wrapper.is-visible .order-card {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+}
+
+/* 🔝 رأس البطاقة - زر الإغلاق والقلب 🔝 */
+.card-header-icons {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    left: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 24px;
+    color: #fff;
+}
+
+.close-btn {
+    cursor: pointer;
+    font-size: 30px;
+    color: #aaa;
+    transition: color 0.2s;
+}
+
+.close-btn:hover {
+    color: #fff;
+}
+
+.heart-icon {
+    font-size: 26px;
+    color: #e53935;
+    animation: pulse-heart 1.5s infinite;
+}
+
+@keyframes pulse-heart {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+/* 🖼️ عناصر المحتوى داخل البطاقة 🖼️ */
+.order-image {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-top: 50px; 
+    margin-bottom: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+}
+
+.order-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+}
+
+/* ======================================================== */
+/* 🆕 تحديث شكل السعر (فقاعة/شارة عرضية) 🆕                 */
+/* ======================================================== */
+
+.order-price {
+    /* الشكل والحجم */
+    display: inline-block; /* لكي يأخذ الحجم بقدر المحتوى فقط */
+    padding: 8px 18px; /* حشوة مناسبة لجعلها فقاعة أفقية */
+    border-radius: 20px; /* لجعل الحواف دائرية جداً (شكل حبّة الدواء/Pill) */
+    
+    /* الخلفية والتوهج */
+    background: linear-gradient(90deg, #3b3d3d, #3b3d3d); /* تدرج أخضر ناعم (يمكنك تغييره) */
+    color: #fff; /* لون نص أبيض */
+    font-size: 15px;
+    font-weight: 700;
+    
+    margin-bottom: 25px; /* مسافة من الملاحظة الحمراء */
+    
+    /* تأثير التوهج والبروز */
+    box-shadow: 
+                0 0 0 2px rgba(255, 255, 255, 0.1); /* توهج أخضر خفيف وحد شفاف */
+    
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.3); /* ظل خفيف على النص */
+}
+.order-warning {
+    color: #ff4d4d; /* اللون الأحمر للملاحظة */
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 25px; 
+    background-color: rgba(255, 77, 77, 0.1);
+    padding: 8px 15px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 77, 77, 0.3);
+}
+
+/* ======================================================== */
+/* 🆕 تحديث شكل حقل الإدخال (مطابقة دقيقة للصورة) 🆕       */
+/* ======================================================== */
+
+.order-input {
+    width: calc(100% - 15px); /* ليتناسب مع الحشوة الداخلية */
+    padding: 18px 8px; /* حشوة كبيرة لجعل الحقل ممتلئاً */
+    margin-bottom: -10px;
+    height: 3px;
+    
+    /* الشكل والحجم */
+    background-color: #121212; /* خلفية داكنة جداً (أغمق من البطاقة) */
+    border: 1px solid #444; /* حد رفيع رمادي/فضي */
+    border-radius: 100px; /* حواف دائرية أكبر وأكثر نعومة (مطابقة للصورة) */
+    font-size: 13px;
+
+    color: #f0f0f0;
+    
+    /* محاذاة النص: جعله في الوسط كما يبدو في الصورة */
+    text-align: center; 
+    direction: rtl; 
+    
+    /* إزالة الظل الخارجي لجعل المظهر مسطحاً ونظيفاً */
+    box-shadow: none; 
+    transition: all 0.3s ease;
+}
+
+.order-input::placeholder {
+    color: #888;
+    font-weight: 600; /* جعل نص البلايس هولدر أكثر وضوحاً */
+}
+
+
+
+/* 📱 تكيّف الشاشات (تعديل الحقل في الجوال) 📱 */
+@media (max-width: 500px) {
+    .order-input {
+        padding: 15px;
+        font-size: 14px;
+        margin-bottom: 20px;
+        border-radius: 10px; /* حواف أصغر قليلاً في الجوال */
+        width: calc(100% - 24px); 
+    }
+}
+
+.order-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap:  5px; /* زيادة المسافة قليلاً بين الأزرار */
+    margin-top: 25px;
+}
+
+.order-buttons button {
+    flex: 1;
+    padding: 8px 20px;
+    
+    /* الشكل والحجم العام */
+    border-radius: 8px; /* حواف مربعة قليلاً */
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+    transition: all 0.3s ease;
+}
+
+/* زر الشراء (شراء) - زر معبأ باللون الأزرق الداكن */
+.order-buttons .buy {
+    background-color: #007bff; /* أزرق داكن (مطابق تقريباً للزر المعبأ) */
+    color: #fff;
+    border: none; /* إزالة الحد */
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4);
+}
+
+.order-buttons .buy:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 123, 255, 0.6);
+}
+
+/* زر الإلغاء (إلغاء) - زر بخلفية داكنة وحد أحمر */
+.order-buttons .cancel {
+    background-color: transparent; /* خلفية شفافة */
+    color: #ff4d4d; /* لون النص أحمر */
+    border: 1px solid #ff4d4d; /* الإطار (الحد) الأحمر المطلوب */
+    box-shadow: none; /* إزالة الظل الخارجي ليتماشى مع المظهر */
+}
+
+.order-buttons .cancel:hover {
+    background-color: rgba(255, 77, 77, 0.1); /* خلفية حمراء خفيفة عند التحليق */
+    color: #fff; /* يمكن تغيير لون النص للأبيض عند التحليق */
+    transform: translateY(-2px);
+    box-shadow: 0 0 10px rgba(255, 77, 77, 0.3);
+}
+
+/* 📱 تكيّف الشاشات (تعديل الأزرار) 📱 */
+@media (max-width: 500px) {
+    .order-buttons {
+        flex-direction: column; 
+        gap: 10px;
+    }
+
+    .order-buttons button {
+        width: 100%; 
+        padding: 12px;
+        font-size: 15px;
+        border-radius: 6px; 
+    }
+}
+
+
+/* ======================================================== */
+/* 📱 استعلامات الوسائط (Media Queries) للبطاقة فقط 📱      */
+/* ======================================================== */
+
+/* Mobile Order Card Adjustments */
+@media (max-width: 500px) {
+    .order-card {
+        padding: 20px;
+        width: 95%; 
+        border-radius: 15px;
+    }
+
+    .card-header-icons { top: 10px; right: 10px; left: 10px; }
+    .close-btn { font-size: 26px; }
+    .heart-icon { font-size: 22px; }
+
+    .order-image {
+        width: 100px;
+        height: 100px;
+        margin-top: 40px;
+        margin-bottom: 10px;
+    }
+
+    .order-title { font-size: 20px; }
+    .order-price { font-size: 16px; margin-bottom: 15px; }
+    
+    .order-warning {
+        font-size: 13px;
+        padding: 6px 10px;
+        margin-bottom: 20px;
+    }
+
+    .order-input {
+        padding: 12px;
+        font-size: 14px;
+        margin-bottom: 20px;
+        width: calc(100% - 24px);
+    }
+
+    .order-buttons {
+        flex-direction: column; 
+        gap: 10px;
+    }
+
+    .order-buttons button {
+        width: 100%; 
+        padding: 12px;
+        font-size: 15px;
+        border-radius: 6px;
+    }
+}
+/* النقطة الحمراء - Badge */
+.badge {
+  top: 15px; /* تعديل الموضع */
+  right: 15px;
+  width: 18px; /* حجم أكبر */
+  height: 18px;
+  background-color: #ff4d4d; /* لون أحمر زاهي */
+  border: 2px solid #fff; /* إطار أبيض */
+  animation: pulse 1.2s infinite cubic-bezier(0.4, 0, 0.6, 1); /* حركة نبض محسّنة */
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.2); opacity: 0.7; }
+}
+
+/* رسالة التحذير - إذا كانت موجودة */
+.order-warning {
+    color: #ff6b6b; /* لون أحمر ناعم */
+    font-size: 14px;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+
+/* ======================================================== */
+/* 📱 التكيّف مع الشاشات الصغيرة (Media Queries) 📱       */
+/* ======================================================== */
+@media (max-width: 600px) {
+    .order-card {
+        padding: 20px;
+        width: 95%; /* زيادة العرض في الشاشات الصغيرة جداً */
+    }
+
+    .order-image {
+        width: 100px;
+        height: 100px;
+        margin-bottom: 20px;
+    }
+
+    .order-title {
+        font-size: 20px;
+    }
+
+    .order-price {
+        font-size: 18px;
+        margin-bottom: 20px;
+    }
+
+    .order-input {
+        padding: 12px;
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+
+    .order-buttons {
+        flex-direction: column; /* الأزرار تكون فوق بعضها في الشاشات الضيقة */
+        gap: 10px;
+    }
+
+    .order-buttons button {
+        width: 100%; /* الأزرار تأخذ كامل العرض */
+        padding: 12px;
+        font-size: 15px;
+    }
+}
+/* النقطة الحمراء */
+.badge {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 15px;
+  height: 15px;
+  background-color: red;
+  border-radius: 50%;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.6; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.nav-buttons {
+  position: relative;
+}
+.nav-item {
+  position: relative;
+}
+#animatedSuccess circle,
+#animatedSuccess path {
+    transition: stroke-dashoffset 0.7s ease-out;
+}
+.user-info {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.username {
+    font-size: 20px !important; /* حجم أكبر ويأخذ الأولوية */
+    font-weight: bold !important;
+    color: white !important;
+}
+
+.user-id {
+    display: block;
+    font-size: 15px;      /* حجم أصغر للـ ID */
+    color: rgb(156, 152, 145);       /* لون جميل ومميز */
+    margin-top: -5px;     /* قريب شوي من الاسم */
+}
+
+.balance {
+    font-size: 20px;
+    color: #0099ff;       /* لون الرصيد */
+    margin-top: 10px;
+}
+/* ============================================== */
+/* Mobile & Tablet Styles (Max 768px)    */
+/* ============================================== */
+@media (max-width: 768px) {
+    
+    /* ====== General Layout and Body Adjustment ====== */
+    /* إزالة الهامش الأيمن الذي كان مخصصًا للشريط الجانبي */
+    main {
+        margin-right: 0;
+        margin-top: 80px; /* مسافة كافية تحت الهيدر الجديد */
+        padding: 10px;
+    }
+
+    /* إخفاء الشريط الجانبي تمامًا في الجوال */
+    .sidebar {
+        transform: translateX(105%) !important; /* ضمان الإخفاء */
+        width: 100%; /* يمكن أن يظهر كشاشة كاملة عند الحاجة (مثلاً بضغطة زر) */
+        box-shadow: none; /* إزالة الظل من الطرف */
+    }
+
+    /* توسيع الهيدر ليغطي كامل العرض */
+    header.topbar {
+        width: 100%;
+        padding: 0 10px;
+        height: 70px; /* زيادة الارتفاع قليلًا */
+    }
+
+    /* ====== Header Adjustments ====== */
+    /* تحريك زر القائمة لفتح/إغلاق الشريط الجانبي (إذا أردت إظهاره بضغطة زر) */
+    .header-buttons {
+        margin-right: 10px; /* مسافة بسيطة */
+        order: 1; /* ترتيبه في البداية */
+    }
+
+    .company-logo {
+        height: 50px; /* تصغير اللوغو في الهيدر */
+        top: 10px; /* تعديل موضعه */
+        left: 10px;
+        order: 3; /* ترتيبه في النهاية */
+    }
+    
+    /* توسيط عنصر البحث في الهيدر */
+    .search-container, .search-container-game {
+        width: 90%;
+        margin: 15px auto;
+    }
+
+    /* ====== Carousel Adjustments ====== */
+    .image-carousel {
+        height: 200px; /* تصغير ارتفاع الكاروسيل */
+        margin-top: -30px;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    /* ====== Marquee Adjustment (شريط الكلمات المتحرك) ====== */
+    .marquee-container {
+        width: 95%; /* ليناسب العرض */
+        font-size: 14px;
+        padding: 5px 10px;
+    }
+
+    /* ====== Grid Buttons Adjustments ====== */
+    .button-grid {
+        grid-template-columns: repeat(2, 1fr); /* عمودين فقط */
+        gap: 20px; /* تقليل المسافة بين الأزرار */
+        padding: 0 10px;
+    }
+
+    .grid-button, .grid-button-game {
+        width: 100%; /* يأخذ كامل عرض العمود */
+        height: auto; /* يترك تحديد الارتفاع لـ aspect-ratio */
+        aspect-ratio: 1 / 1;
+        margin: 0; /* إزالة الهوامش المبالغ فيها */
+        border-radius: 15px; /* تقليل انحناء الزاوية */
+        margin-bottom: 20px;
+    }
+
+    .grid-button p, .grid-button-game p {
+        font-size: 14px; /* تصغير حجم النص داخل الزر */
+    }
+    
+    .logo { 
+        height: 120px; /* تصغير اللوجو داخل زر الشبكة */
+        margin-top: 20px;
+        margin-right: 0;
+    }
+
+    /* ====== Modal Adjustments ====== */
+    .modal-content {
+        width: 95%;
+        height: auto;
+        padding: 15px;
+    }
+    
+    /* ====== Order Card (Pop-up) Adjustments ====== */
+    .order-card {
+        width: 90%;
+        padding: 20px;
+        border-radius: 15px;
+    }
+
+    .order-input {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .order-buttons {
+        gap: 8px;
+    }
+}
+
+/* ============================================== */
+/* Small Mobile Devices (Max 480px)      */
+/* ============================================== */
+@media (max-width: 480px) {
+    
+    /* ====== Header ====== */
+    .header-buttons img {
+        width: 40px;
+        height: 40px;
+    }
+
+    /* ====== Grid Buttons (For very small screens) ====== */
+    .button-grid {
+        grid-template-columns: 1fr; /* عمود واحد فقط */
+    }
+    
+    .grid-button, .grid-button-game {
+        margin-bottom: 15px;
+    }
+
+    /* ====== Text and Fonts ====== */
+    h1, h2, h3 {
+        font-size: 1.2em;
+    }
+    
+    .logo {
+        height: 100px;
+    }
+    
+    .marquee-container {
+        font-size: 12px;
+    }
+    
+    /* ====== Order Card (Pop-up) Adjustments ====== */
+    .order-title {
+        font-size: 18px;
+    }
+
+    .order-price {
+        font-size: 16px;
+    }
+    
+    .order-buttons button {
+        padding: 10px;
+        font-size: 14px;
+    }
+}

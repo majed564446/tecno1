@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Card | يوتيوب</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+
+
+<body>
+    <!-- الهيدر -->
+<div id="successBox" style="
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 180px;
+    height: 180px;
+    display: none;
+    z-index: 3000;
+">
+    <svg viewBox="0 0 100 100" width="180" height="180">
+        <!-- دائرة خارجية -->
+        <circle id="successCircle" cx="50" cy="50" r="45" stroke="white" stroke-width="5" fill="none"
+            stroke-dasharray="283" stroke-dashoffset="283"></circle>
+        <!-- علامة الصح -->
+        <path id="successCheck" d="M30 53 L45 68 L70 38" stroke="white" stroke-width="5" fill="none"
+            stroke-dasharray="60" stroke-dashoffset="60"></path>
+    </svg>
+    <!-- انفجار الألوان -->
+    <canvas id="successParticles" width="180" height="180" style="
+        position:absolute;
+        top:0;
+        left:0;
+        pointer-events:none;
+    "></canvas>
+</div>
+<style>
+.logo {
+    height: 170px;   /* ارتفاع مناسب */
+    object-fit: contain;
+    margin-right: 20px;
+    margin-top: -50px;
+}
+.logo-labels {
+  display: flex;
+  flex-direction: row;  /* جنب بعض */
+  gap: 6px;             /* مسافة صغيرة بين الكلمتين */
+  margin-top: -30px;      /* تحت اللوغو */
+  margin-right: 20px;   /* محاذاة مع اللوغو */
+}
+
+.logo-labels .label-code {
+  color: #ffffff;        /* أبيض */
+  font-weight: 700;
+  font-size: 18px;
+  font-family: 'Tajawal', sans-serif;
+}
+
+.logo-labels .label-design {
+  color: #7fc4ff;        /* أزرق فاتح */
+  font-weight: 700;
+  font-size: 18px;
+  font-family: 'Tajawal', sans-serif;
+}
+
+/* استجابة للشاشات الصغيرة */
+@media (max-width: 480px) {
+  .logo-labels .label-code { font-size: 16px; }
+  .logo-labels .label-design { font-size: 14px; }
+}
+
+</style>
+<header class="topbar">
+    <div class="right-section">
+        <img src="{{ url_for('static', filename='png/logo1.png') }}" alt="شعار" class="logo">
+    </div>
+
+    
+
+    <div class="left-section">
+        <button id="menu-toggle" class="icon-btn">☰</button>
+    </div>
+</header>
+
+<aside class="sidebar">
+    <div class="user-info">
+        <img src="{{ url_for('static', filename='png/avatar.png') }}" alt="صورة المستخدم" />
+
+        <h3 class="username">{{ username }}</h3>
+        <span class="user-id">#{{ user_id }}</span>
+        <p class="balance">{{ "%.2f"|format(balance) }} $</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="user-buttons">
+        <button onclick="support_telegram()"><img src="{{ url_for('static', filename='png/telegram_sopport.png') }}" alt="صورة المستخدم" /></button>
+        <button onclick="support_whatsapp()"><img src="{{ url_for('static', filename='png/whatsapp_sopport.png') }}" alt="صورة المستخدم" /></button>
+    </div>
+
+    <div class="divider"></div>
+    <nav class="menu">
+        <button onclick="window.location.href = '/dashboard';">🏠 الرئيسية</button>
+        <button onclick="window.location.href = '/add'">➕ إضافة رصيد</button>
+        <button onclick="window.location.href = '/payments'">📜 دفعاتي</button>
+        <button onclick="window.location.href = '/cart'">🛒 طلباتي</button>
+        <button onclick="window.location.href = '/settings'">⚙️ الإعدادات</button>
+        <button onclick="window.location.href = '/about'">ℹ️ من نحن</button>
+    </nav>
+    
+    <div class="divider"></div>
+
+    <div class="right-section">
+        <img src="{{ url_for('static', filename='png/logo.png') }}" alt="شعار" class="logo">
+        <div class="logo-labels">
+            <div class="logo-labels">
+            <span class="label-code">برمجة</span>
+            <span class="label-design">و تصميم</span>
+            </div>
+      
+            </div>
+
+    </div>
+</aside>
+    <!-- شريط عادي -->
+        <div class="color-bar"></div>
+    <!-- المحتوى الرئيسي -->
+    <main>
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="ابحث...">
+    </div>
+
+    <div id="searchResult"></div>
+
+
+        
+        
+    </main>
+    <main>
+    
+    <section class="button-grid">
+
+        
+       
+        <div class="grid-button-game" onclick="openOrderCard(1)">
+            <img src="{{ url_for('static', filename='png/pubg.png') }}" alt="60 ">
+            <p>60 UC</p>
+        </div>
+
+        <div class="grid-button-game" onclick="openOrderCard(2)">
+            <img src="{{ url_for('static', filename='png/pubg.png') }}" alt="325">
+            <p>325 UC </p>
+        </div>
+
+        <div class="grid-button-game" onclick="openOrderCard(3)">
+            <img src="{{ url_for('static', filename='png/pubg.png') }}" alt="660">
+            <p>660 UC </p>
+        </div>
+        <div class="grid-button-game" onclick="openOrderCard(4)">
+            <img src="{{ url_for('static', filename='png/pubg.png') }}" alt="1800">
+            <p>1800 UC </p>
+        </div>
+        <div class="grid-button-game" onclick="openOrderCard(5)">
+            <img src="{{ url_for('static', filename='png/pubg.png') }}" alt="3850">
+            <p>3850 UC </p>
+        </div>
+        
+    </section>
+    
+
+
+</main>
+
+    <!-- مكان عرض النتائج -->
+    <div id="menu-result"></div>
+    <div id="button-result"></div>
+
+    <!-- سكريبت -->
+    <script src="{{ url_for('static', filename='js/pubg.js') }}"></script>
+
+    <!-- Order Modal -->
+<div id="orderModal" class="order-wrapper">
+    <div class="order-card">
+        <img src="" alt="صورة اللعبة" class="order-image" id="orderImage">
+        <h3 class="order-title" id="orderTitle">عنوان الطلب</h3>
+        <p class="order-price" id="orderPrice">السعر: 0$</p>
+        <input type="text" placeholder="ID:" class="order-input" id="orderInput">
+        <div class="order-buttons">
+        <button onclick="buyOrder()">شراء</button>
+        <button onclick="cancelOrder()">إلغاء</button>
+        </div>
+    </div>
+</div>
+<script>
+    
+    function support_telegram() {
+    window.open("https://t.me/majedsitaji", "_blank");
+}
+
+function support_whatsapp() {
+    window.open("https://wa.me/0959301774", "_blank");
+}
+
+
+    function mycoin() {
+        alert("هذه وظيفة My Coin - أضف الوظيفة هنا.");
+    }
+
+    // Toggle Sidebar
+    const menuToggle = document.getElementById("menu-toggle");
+    menuToggle.addEventListener("click", () => {
+        document.body.classList.toggle("sidebar-hidden");
+    });
+</script>
+</body>
+</html>
