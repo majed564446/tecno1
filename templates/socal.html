@@ -159,40 +159,224 @@ function support_whatsapp() {
 </div>
 
 <script>
-function logout() { window.location.href = "/logout"; }
-function mycoin() { showNotification("هذه وظيفة My Coin - أضف الوظيفة هنا.", "error"); }
+document.addEventListener("DOMContentLoaded", function () {
 
-// إشعارات
+    // ----------------------------------------------------
+    // التحديدات الرئيسية للعناصر
+    // ----------------------------------------------------
+    const orderWrapper = document.getElementById("orderModal"); 
+    const orderTitle = document.getElementById("orderTitle");
+    const orderImage = document.getElementById("orderImage");
+    const orderPriceDisplay = document.getElementById("orderPrice"); 
+    const orderInput = document.getElementById("orderInput"); 
+
+    let quantityInput = document.getElementById("quantity");
+    if(!quantityInput){
+        quantityInput = document.createElement("input");
+        quantityInput.type = "number";
+        quantityInput.id = "quantity";
+        quantityInput.value = 10000;
+        quantityInput.min = 1;
+        quantityInput.className = "order-input";
+        quantityInput.placeholder = "الكمية";
+        const orderCard = document.querySelector(".order-card");
+        orderCard.insertBefore(quantityInput, orderCard.querySelector(".order-buttons"));
+    }
+
+    let currentGame = null;
+
+    // ----------------------------------------------------
+    // 1. حساب السعر (تلقائي عند تغيير الكمية)
+    // ----------------------------------------------------
+    window.calculatePrice = function () {
+        if(!currentGame || !quantityInput) return;
+        const qty = parseInt(quantityInput.value) || 0;
+        const totalPrice = (qty * currentGame.basePrice).toFixed(3);
+        if(orderPriceDisplay){
+            orderPriceDisplay.innerText = `السعر: ${totalPrice} $`;
+        }
+        const warning = document.querySelector(".order-warning");
+        warning.innerText = (qty < currentGame.minQty) ? `⚠️ الحد الأدنى للكمية: ${currentGame.minQty}` : "";
+    };
+
+    quantityInput.addEventListener("input", calculatePrice);
+
+    // ----------------------------------------------------
+    // 2. فتح بطاقة الطلب
+    // ----------------------------------------------------
+    window.openOrderCard = function (gameIndex) {
+        const game = window.games[gameIndex];
+        if(!game) return;
+        currentGame = game;
+        orderTitle.innerText = game.name;
+        orderImage.src = game.image;
+        quantityInput.value = game.minQty;
+        calculatePrice();
+        if(orderWrapper) orderWrapper.classList.add("is-visible");
+    };
+
+    // ----------------------------------------------------
+    // 3. إغلاق بطاقة الطلب
+    // ----------------------------------------------------
+    window.closeOrderCard = function () {
+        if(orderInput) orderInput.value = "";
+        if(quantityInput && currentGame) quantityInput.value = currentGame.minQty;
+        calculatePrice();
+        if(orderWrapper) orderWrapper.classList.remove("is-visible");
+    };
+
+    // ----------------------------------------------------
+    // 4. شراء الطلب
+    // ----------------------------------------------------
+    window.buyOrder = async function () {
+        if(!currentGame) return;
+        const playerID = orderInput ? orderInput.value.trim() : '';
+        const qty = quantityInput ? parseInt(quantityInput.value) || 0 : 0;
+        const title = orderTitle.innerText;
+        const priceText = orderPriceDisplay.innerText.replace(/[^\d.]/g, "");
+        const imgSrc = orderImage.src;
+
+        if(playerID.length === 0){
+            showNotification(`⚠️ الرجاء إدخال ايدي اللعب.`, "error");
+            return;
+        }
+        if(qty < currentGame.minQty){
+            showNotification(`⚠️ لا يمكنك الطلب بأقل من ${currentGame.minQty}`, "error");
+            return;
+        }
+
+        const totalPrice = parseFloat(priceText);
+        const orderData = {
+            game: currentGame.name,
+            title,
+            quantity: qty,
+            price: totalPrice,
+            image: imgSrc,
+            player_id: playerID
+        };
+
+        try{
+            const res = await fetch("/api/add_order", {
+                method: "POST",
+                headers: {"Content-Type":"application/json"},
+                body: JSON.stringify(orderData)
+            });
+            const data = await res.json();
+            if(data.success){
+                disableUI();
+                window.closeOrderCard();
+                showNotification(`✅ تم إرسال الطلب بنجاح!\n${title}`, "success");
+                setTimeout(()=> window.location.href="/dashboard",2000);
+            } else {
+                showNotification(data.error || "حدث خطأ", "error");
+            }
+        } catch(err){
+            showNotification(err.message || err,"error");
+        }
+    };
+
+    // ----------------------------------------------------
+    // 5. Toggle Sidebar
+    // ----------------------------------------------------
+    const menuToggle = document.getElementById("menu-toggle");
+    if(menuToggle){
+        menuToggle.addEventListener("click", ()=>{
+            document.body.classList.toggle("sidebar-hidden");
+        });
+    }
+
+    // ----------------------------------------------------
+    // 6. إغلاق عند الضغط على الخلفية
+    // ----------------------------------------------------
+    window.addEventListener("click", function(event){
+        if(event.target === orderWrapper){
+            window.closeOrderCard();
+        }
+    });
+
+    // ----------------------------------------------------
+    // 7. دالة تعطيل الواجهة
+    // ----------------------------------------------------
+    function disableUI(){
+        const overlay = document.createElement("div");
+        overlay.id = "disableOverlay";
+        overlay.style.position = "fixed";
+        overlay.style.top = "0";
+        overlay.style.left = "0";
+        overlay.style.width = "100%";
+        overlay.style.height = "100%";
+        overlay.style.background = "rgba(0,0,0,0.3)";
+        overlay.style.zIndex = "99999";
+        overlay.style.cursor = "not-allowed";
+        document.body.appendChild(overlay);
+    }
+
+    // ----------------------------------------------------
+    // 8. بيانات الألعاب
+    // ----------------------------------------------------
+    window.games = [
+        { name:"سول شيل", image:"/static/png/solshell.png", basePrice:0.0001124, minQty:10000 },
+        { name:"كوكو لايف", image:"/static/png/coco.png", basePrice:0.012, minQty:60 },
+        { name:"اهلا شات", image:"/static/png/ahlan.png", basePrice:0.009, minQty:1000 }
+    ];
+
+    // ====================================================
+    // 9. عرض الألعاب في الشبكة
+    // ====================================================
+    const grid = document.getElementById("gamesGrid");
+    function renderGames(filteredGames){
+        grid.innerHTML = "";
+        filteredGames.forEach((game,index)=>{
+            const div = document.createElement("div");
+            div.className = "grid-button";
+            div.innerHTML = `<img src="${game.image}" alt="${game.name}"><p>${game.name}</p>`;
+            div.onclick = ()=>openOrderCard(index);
+            grid.appendChild(div);
+        });
+    }
+    renderGames(window.games);
+
+    document.getElementById("searchInput").addEventListener("input", function(){
+        const term = this.value.toLowerCase();
+        const filtered = window.games.filter(g=>g.name.toLowerCase().includes(term));
+        renderGames(filtered);
+    });
+
+});
+
+// ====================================================
+// إشعارات SVG
+// ====================================================
 function showNotification(message, type="info"){
     let notif = document.getElementById("notification");
     if(!notif){
         notif = document.createElement("div");
-        notif.id = "notification";
-        notif.style.position = "fixed";
-        notif.style.top = "-80px"; 
-        notif.style.left = "50%";
-        notif.style.transform = "translateX(-50%)";
-        notif.style.padding = "12px 20px";
-        notif.style.borderRadius = "0 0 12px 12px";
-        notif.style.width = "90%";
-        notif.style.maxWidth = "500px";
-        notif.style.display = "flex";
-        notif.style.alignItems = "center";
-        notif.style.justifyContent = "center";
-        notif.style.gap = "10px";
-        notif.style.color = "white";
-        notif.style.fontWeight = "bold";
-        notif.style.zIndex = 2000;
-        notif.style.boxShadow = "0 4px 12px rgba(0,0,0,0.3)";
-        notif.style.transition = "top 0.5s ease";
+        notif.id="notification";
+        notif.style.position="fixed";
+        notif.style.top="-100px";
+        notif.style.left="50%";
+        notif.style.transform="translateX(-50%)";
+        notif.style.padding="15px 20px";
+        notif.style.borderRadius="12px";
+        notif.style.minWidth="280px";
+        notif.style.fontWeight="bold";
+        notif.style.textAlign="center";
+        notif.style.color="white";
+        notif.style.zIndex=3000;
+        notif.style.display="flex";
+        notif.style.alignItems="center";
+        notif.style.justifyContent="center";
+        notif.style.gap="10px";
+        notif.style.boxShadow="0 4px 12px rgba(0,0,0,0.3)";
+        notif.style.transition="top 0.6s ease";
         document.body.appendChild(notif);
     }
     notif.innerHTML = "";
 
     if(type==="success"){
         const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
-        svg.setAttribute("width","30");
-        svg.setAttribute("height","30");
+        svg.setAttribute("width","28");
+        svg.setAttribute("height","28");
         svg.setAttribute("viewBox","0 0 52 52");
         const circle = document.createElementNS("http://www.w3.org/2000/svg","circle");
         circle.setAttribute("cx","26");
@@ -215,8 +399,8 @@ function showNotification(message, type="info"){
         svg.appendChild(circle);
         svg.appendChild(check);
         notif.appendChild(svg);
-        setTimeout(()=>{ circle.style.strokeDashoffset="0"; },100);
-        setTimeout(()=>{ check.style.strokeDashoffset="0"; },700);
+        setTimeout(()=>circle.style.strokeDashoffset="0",100);
+        setTimeout(()=>check.style.strokeDashoffset="0",700);
     }
 
     const span = document.createElement("span");
@@ -227,132 +411,10 @@ function showNotification(message, type="info"){
     else if(type==="error") notif.style.backgroundColor="#e53935";
     else notif.style.backgroundColor="#333";
 
-    notif.style.top="0px";
-    setTimeout(()=>{ notif.style.top="-80px"; },4000);
+    notif.style.top="30px";
+    notif.onclick = ()=> notif.style.top="-100px";
+    setTimeout(()=>notif.style.top="-100px",4000);
 }
-
-// بيانات الألعاب
-const games=[
-    { name:"سول شيل", image:"/static/png/solshell.png", basePrice:0.0001124, minQty:10000 },
-    { name:"كوكو لايف", image:"/static/png/coco.png", basePrice:0.012, minQty:60 },
-    { name:"اهلا شات", image:"/static/png/ahlan.png", basePrice:0.009, minQty:1000 }
-];
-
-let currentGame=null;
-
-const grid=document.getElementById("gamesGrid");
-function renderGames(filteredGames){
-    grid.innerHTML="";
-    filteredGames.forEach((game,index)=>{
-        const div=document.createElement("div");
-        div.className="grid-button";
-        div.innerHTML=`<img src="${game.image}" alt="${game.name}"><p>${game.name}</p>`;
-        div.onclick=()=>openOrderCard(index);
-        grid.appendChild(div);
-    });
-}
-renderGames(games);
-
-// البحث
-document.getElementById("searchInput").addEventListener("input", function(){
-    const term=this.value.toLowerCase();
-    const filtered=games.filter(g=>g.name.toLowerCase().includes(term));
-    renderGames(filtered);
-});
-
-// فتح المودال
-function openOrderCard(index){
-    const game=games[index];
-    if(!game) return;
-    currentGame=game;
-    document.getElementById("orderTitle").innerText=game.name;
-    document.getElementById("orderImage").src=game.image;
-    const quantityInput=document.getElementById("quantity");
-    quantityInput.value=game.minQty;
-    calculatePrice();
-    document.getElementById("orderModal").style.display="flex";
-}
-
-// حساب السعر والتحذير
-function calculatePrice(){
-    if(!currentGame) return;
-    const qty=parseInt(document.getElementById("quantity").value)||0;
-    const totalPrice=(qty*currentGame.basePrice).toFixed(2);
-    document.getElementById("calculatedPrice").innerText=`السعر: ${totalPrice} $`;
-    const warning=document.getElementById("orderWarning");
-    warning.innerText=(qty<currentGame.minQty)?`⚠️ الحد الأدنى للكمية: ${currentGame.minQty}`:"";
-}
-
-// تعطيل الصفحة بالكامل
-function disableUI(){
-    const overlay=document.createElement("div");
-    overlay.id="disableOverlay";
-    overlay.style.position="fixed";
-    overlay.style.top="0";
-    overlay.style.left="0";
-    overlay.style.width="100%";
-    overlay.style.height="100%";
-    overlay.style.background="rgba(0,0,0,0.3)";
-    overlay.style.zIndex="99999";
-    overlay.style.cursor="not-allowed";
-    document.body.appendChild(overlay);
-}
-
-// شراء الطلب
-async function buyOrder(){
-    if(!currentGame) return;
-    const qty=parseInt(document.getElementById("quantity").value)||0;
-    const buyBtn=document.querySelector(".approve");
-    const qtyInput=document.getElementById("quantity");
-    buyBtn.disabled=true;
-    qtyInput.disabled=true;
-
-    if(qty<currentGame.minQty){
-        showNotification(`لا يمكنك الطلب بأقل من ${currentGame.minQty}`,"error");
-        buyBtn.disabled=false;
-        qtyInput.disabled=false;
-        return;
-    }
-
-    const totalPrice=(qty*currentGame.basePrice).toFixed(2);
-    const orderData={game:currentGame.name,title:currentGame.name,quantity:qty,price:parseFloat(totalPrice),image:currentGame.image};
-
-    try{
-        const res=await fetch("/api/add_order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(orderData)});
-        const data=await res.json();
-
-        if(data.success){
-            disableUI();
-            showNotification(`✅ تم إرسال الطلب بنجاح!\n${currentGame.name}`,"success");
-            document.getElementById("orderModal").style.display="none";
-            setTimeout(()=>{ window.location.href="/dashboard"; },5000);
-        } else{
-            showNotification(data.error||"حدث خطأ","error");
-            buyBtn.disabled=false;
-            qtyInput.disabled=false;
-        }
-    } catch(err){
-        showNotification(err.message||err,"error");
-        buyBtn.disabled=false;
-        qtyInput.disabled=false;
-    }
-}
-
-// إلغاء الطلب
-function cancelOrder(){
-    document.getElementById("orderModal").style.display="none";
-    if(currentGame){
-        document.getElementById("quantity").value=currentGame.minQty;
-        calculatePrice();
-    }
-}
-
-// Toggle Sidebar
-document.getElementById("menu-toggle").addEventListener("click",()=>{document.body.classList.toggle("sidebar-hidden");});
-
-// إغلاق عند الضغط على الخلفية
-const modal=document.getElementById("orderModal");
-window.addEventListener("click",function(event){if(event.target===modal) cancelOrder();});
 </script>
 
 </body>
